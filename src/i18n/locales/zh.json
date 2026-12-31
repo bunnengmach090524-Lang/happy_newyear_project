@@ -1,0 +1,260 @@
+{
+  "meta": {
+    "pageTitle": "2027年新年快乐 | 倒计时与贺卡制作"
+  },
+  "nav": {
+    "brand": "喜迎 2027",
+    "countdown": "倒计时",
+    "card": "贺卡",
+    "places": "地点",
+    "share": "分享",
+    "languageLabel": "选择语言",
+    "switchLanguageNext": "切换语言为{{next}}"
+  },
+  "title": "2027年新年倒计时",
+  "arrived": "2027年新年快乐！",
+  "days": "天",
+  "hours": "时",
+  "minutes": "分",
+  "seconds": "秒",
+  "countdown": {
+    "subtitle": "迎接金边时间新年零点，祈愿幸福安康、光彩璀璨",
+    "timezone": "金边时间 (UTC+7)",
+    "targetDate": "2027年1月1日 · 00:00",
+    "arrivedBadge": "新年已经到来",
+    "arrivedSubtitle": "愿2027年为您带来健康、平安与源源不断的好运。",
+    "progressLabel": "迈向2027年进度"
+  },
+  "fireworks": {
+    "preview": "预览烟花",
+    "stop": "停止烟花",
+    "running": "绚丽烟花正在绽放……",
+    "reducedMotion": "已开启减少动态效果，已改用静态星光庆祝效果。",
+    "midnightBadge": "欢迎 2027"
+  },
+  "cardTitle": "制作新年贺卡",
+  "cardSubtitle": "输入姓名，选择模板、祝福语、颜色与字体，并导出高清 PNG 贺卡。",
+  "nameLabel": "收件人姓名",
+  "namePlaceholder": "例如：索卡、小明……",
+  "clearName": "清除姓名",
+  "wish": "2027年新年快乐！祝您身体健康，事业顺利，好运连连。",
+  "wishWithName": "亲爱的 {{name}}：2027年新年快乐！祝您身体健康，事业顺利，好运连连。",
+  "greeting": {
+    "personalHeading": "您的专属祝福",
+    "recipientLabel": "致",
+    "cardHeadline": "新年快乐",
+    "cardYear": "2027",
+    "cardWish": "祝愿新的一年里平安顺遂，身体健康，幸福常伴，万事胜意。",
+    "cardFooter": "金边 · 2027 吉祥祝福",
+    "previewLabel": "2027年新年贺卡实时预览",
+    "previewForName": "为 {{name}} 制作的2027年新年贺卡",
+    "downloadPng": "下载 PNG 图片",
+    "downloading": "正在生成图片……",
+    "downloaded": "PNG 贺卡已下载！",
+    "downloadFailed": "图片下载失败，请重试。",
+    "templateLabel": "选择贺卡模板"
+  },
+  "editor": {
+    "tabsLabel": "贺卡编辑选项",
+    "tabTemplates": "模板",
+    "tabMessage": "祝福语",
+    "tabStyle": "配色与字体",
+    "messageLabel": "贺卡文字",
+    "messagePlaceholder": "输入您的专属祝福，或从下方祝福语库中选择……",
+    "resetMessage": "恢复默认祝福",
+    "libraryTitle": "祝福语库",
+    "libraryHint": "点击任意祝福语即可应用到贺卡。",
+    "selectedBadge": "已选",
+    "bgColorLabel": "背景颜色",
+    "textColorLabel": "文字颜色",
+    "fontLabel": "字体样式",
+    "pickColor": "自定义颜色",
+    "resetColor": "默认",
+    "resetStyle": "重置样式",
+    "defaultColorNote": "正在使用模板默认颜色",
+    "customColorNote": "自定义颜色 {{color}}",
+    "lowContrastWarning": "文字与背景颜色过于接近，可能影响阅读，建议提高对比度。"
+  },
+  "fonts": {
+    "default": {
+      "name": "随语言自动",
+      "desc": "自动匹配最佳字体"
+    },
+    "kantumruy": {
+      "name": "Kantumruy Pro",
+      "desc": "清爽现代高棉文与拉丁文"
+    },
+    "moul": {
+      "name": "Moul",
+      "desc": "庄重传统高棉艺术字"
+    },
+    "battambang": {
+      "name": "Battambang",
+      "desc": "经典书信衬线体"
+    },
+    "playfair": {
+      "name": "Playfair Display",
+      "desc": "优雅杂志风衬线体"
+    },
+    "noto-sc": {
+      "name": "Noto Sans SC",
+      "desc": "清晰中英文黑体"
+    }
+  },
+  "messageLibrary": {
+    "categories": {
+      "parents": "父母",
+      "friends": "朋友",
+      "partner": "伴侣",
+      "teacher": "老师",
+      "coworkers": "同事"
+    },
+    "items": {
+      "parents": [
+        "亲爱的爸爸妈妈，2027年新年快乐！祝你们身体健康、福寿绵长、每天都平安喜乐。永远感恩你们的养育之恩。",
+        "谢谢你们始终是我最温暖的港湾。愿2027年家里充满欢声笑语，阖家安康，顺遂无忧。",
+        "祝愿爸爸妈妈在新的一年里吃得香、睡得安，心情舒畅，每天都带着幸福的笑容迎接2027年。"
+      ],
+      "friends": [
+        "好朋友，2027年新年快乐！愿新的一年充满精彩冒险，好运常伴，所有梦想都能如愿绽放。",
+        "感谢过去一年的一路陪伴。2027年祝我们健康发财、开心常在，欢笑不打烊！",
+        "愿你2027年的每一天都阳光明媚，与所爱之人共同创造更多闪闪发光的回忆。"
+      ],
+      "partner": [
+        "亲爱的，2027年新年快乐！谢谢你让平凡的日子闪闪发光，愿我们的爱愈发深厚甜蜜。",
+        "新年伊始，最想陪伴的人依然是你。2027年继续牵着手，一起去写下更多温柔的故事。",
+        "愿你平安喜乐，所愿皆成。你就是我新的一年里最珍贵、最温暖的礼物。"
+      ],
+      "teacher": [
+        "敬爱的老师，2027年新年快乐！祝您身体健康、桃李芬芳，继续用智慧点亮更多学子的未来。",
+        "感谢您的耐心教导与温暖指引。愿2027年带给您平安顺遂、事业圆满与满心喜悦。",
+        "谨致最诚挚的新年祝福，祝老师及家人2027年阖家幸福、吉祥安康、万事胜意。"
+      ],
+      "coworkers": [
+        "2027年新年快乐！感谢过去一年的默契协作，祝我们团队在新的一年乘风破浪、再创佳绩。",
+        "愿2027年为您带来全新机遇、顺利项目、充沛精力以及工作与生活的惬意平衡。",
+        "新年快乐！很荣幸与您并肩工作，祝您2027年事事顺心，每天都收获成就与笑容。"
+      ]
+    }
+  },
+  "templates": {
+    "lotus-night": {
+      "name": "金莲夜韵",
+      "desc": "紫金夜空与盛放莲花"
+    },
+    "angkor-dawn": {
+      "name": "吴哥金晖",
+      "desc": "吴哥窟剪影与暖金霞光"
+    },
+    "temple-paper": {
+      "name": "雅致金笺",
+      "desc": "米白宣纸与传统花纹边框"
+    },
+    "lantern-festival": {
+      "name": "灯影烟花",
+      "desc": "孔明灯与金色烟花"
+    },
+    "khmer-traditional": {
+      "name": "高棉传统",
+      "desc": "尖顶古寺拱门与雕花石柱"
+    },
+    "luxury-gold": {
+      "name": "奢华鎏金",
+      "desc": "装饰艺术放射纹与皇家徽章"
+    },
+    "romantic": {
+      "name": "浪漫花环",
+      "desc": "椭圆花枝框架与暖粉心形"
+    },
+    "family": {
+      "name": "温馨家庭",
+      "desc": "暖灯穹顶与米白信笺版式"
+    },
+    "modern": {
+      "name": "现代极简",
+      "desc": "不对称左对齐海报与几何色块"
+    }
+  },
+  "copy": "复制祝福语",
+  "copied": "祝福语已复制！",
+  "copyFailed": "复制失败，请手动选择文字复制。",
+  "share": {
+    "title": "分享您的贺卡",
+    "subtitle": "分享链接将自动保留姓名、所选模板和语言。",
+    "telegram": "Telegram",
+    "facebook": "Facebook",
+    "messenger": "Messenger",
+    "native": "分享",
+    "copyLink": "复制链接",
+    "linkCopied": "分享链接已复制！",
+    "linkCopyFailed": "无法复制链接，请从地址栏手动复制。",
+    "nativeShared": "分享成功！",
+    "nativeFailed": "无法打开系统分享面板。",
+    "desktopMessengerHint": "在电脑端，请复制链接或点击“分享”通过 Messenger 发送。"
+  },
+  "music": {
+    "play": "播放音乐",
+    "pause": "暂停音乐",
+    "playing": "正在播放音乐",
+    "paused": "音乐已暂停",
+    "loading": "正在加载音乐……",
+    "missing": "暂无音乐。请在 src/config/media.config.js 中添加音乐 URL 或 Cloudinary ID。",
+    "error": "无法播放音乐，请检查媒体配置中的音频来源。"
+  },
+  "footer": {
+    "wish": "祝愿您在2027年平安喜乐、健康顺遂、梦想成真。",
+    "credit": "以金边时间 (UTC+7) 为准"
+  },
+  "places": {
+    "title": "柬埔寨跨年倒计时地点",
+    "subtitle": "涵盖首都及全部24个省（共25个），仅列出已核实的2027年跨年活动。",
+    "summary": "已确认 {{confirmed}} · 共 {{total}} 个",
+    "searchLabel": "搜索省市或地点",
+    "searchPlaceholder": "搜索金边、暹粒、场地...",
+    "clearSearch": "清除搜索",
+    "provinceFilterLabel": "按省市筛选",
+    "allProvinces": "全部25个首都与省",
+    "filterAll": "全部 ({{count}})",
+    "filterConfirmed": "已确认 ({{count}})",
+    "capitalBadge": "首都",
+    "confirmedBadge": "已确认",
+    "notConfirmedBadge": "未确认",
+    "notAnnounced": "尚未公布",
+    "socialBadge": "来自社交媒体，出行前请先核实",
+    "unconfirmedDesc": "该省份暂未公布2027年官方跨年倒计时活动。",
+    "venueLabel": "地点",
+    "dateLabel": "日期",
+    "timeLabel": "时间",
+    "openMaps": "在 Google 地图中打开",
+    "source": "信息来源",
+    "noSource": "暂无来源",
+    "noResults": "没有符合条件的地点。",
+    "resetFilters": "显示全部",
+    "showingCount": "显示 {{shown}} / {{total}}",
+    "showingRange": "显示第 {{start}}-{{end}} 项，共 {{total}} 项",
+    "paginationLabel": "地点分页",
+    "prevPage": "上一页",
+    "nextPage": "下一页",
+    "goToPage": "第 {{page}} 页"
+  },
+  "media": {
+    "imageUnavailable": "暂无图片",
+    "videoUnavailable": "暂无视频"
+  },
+  "mediaSection": {
+    "title": "跨年精彩瞬间",
+    "subtitle": "一段简短的跨年氛围视频，仅在滚动到附近时才开始加载。",
+    "badge": "短视频 · 懒加载"
+  },
+  "gift": {
+    "ownerToggle": "添加 Tea 的礼物二维码",
+    "ownerHintOn": "已开启：复制和分享的链接将附带 gift=1，收件人会看到礼物按钮。",
+    "ownerHintOff": "仅站长可见。开启后可在您分享的链接中附带 Tea 的礼物二维码（?gift=1）。",
+    "sendButton": "给 Tea 送一份礼物（可选）",
+    "modalTitle": "给 Tea 送礼物",
+    "modalDesc": "用手机扫描此二维码即可送出礼物。感谢您的心意！",
+    "qrAlt": "Tea 的礼物二维码",
+    "close": "关闭",
+    "qrUnavailable": "礼物二维码尚未添加。"
+  }
+}

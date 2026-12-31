@@ -1,0 +1,260 @@
+{
+  "meta": {
+    "pageTitle": "Happy New Year 2027 | Countdown & Greeting Card"
+  },
+  "nav": {
+    "brand": "Hello 2027",
+    "countdown": "Countdown",
+    "card": "Card",
+    "places": "Places",
+    "share": "Share",
+    "languageLabel": "Select language",
+    "switchLanguageNext": "Switch language to {{next}}"
+  },
+  "title": "Counting down to 2027",
+  "arrived": "Happy New Year 2027!",
+  "days": "Days",
+  "hours": "Hours",
+  "minutes": "Minutes",
+  "seconds": "Seconds",
+  "countdown": {
+    "subtitle": "Waiting for midnight in Phnom Penh with wishes of joy and bright beginnings",
+    "timezone": "Phnom Penh Time (UTC+7)",
+    "targetDate": "Jan 1, 2027 · 00:00",
+    "arrivedBadge": "The New Year has arrived",
+    "arrivedSubtitle": "May 2027 bring you good health, peace, and lasting good fortune.",
+    "progressLabel": "Progress toward 2027"
+  },
+  "fireworks": {
+    "preview": "Preview fireworks",
+    "stop": "Stop fireworks",
+    "running": "Fireworks lighting up the sky...",
+    "reducedMotion": "Reduced motion is enabled — showing a calm starlight celebration instead.",
+    "midnightBadge": "Welcome 2027"
+  },
+  "cardTitle": "Create a Greeting Card",
+  "cardSubtitle": "Enter a name, pick a template, choose or write a wish, customize colors & fonts, and download a crisp PNG.",
+  "nameLabel": "Recipient's name",
+  "namePlaceholder": "e.g. Sokha, Bopha...",
+  "clearName": "Clear name",
+  "wish": "Happy New Year 2027! Wishing you good health, success, and lasting good luck.",
+  "wishWithName": "Dear {{name}}, Happy New Year 2027! Wishing you good health, success, and lasting good luck.",
+  "greeting": {
+    "personalHeading": "Your personal message",
+    "recipientLabel": "For",
+    "cardHeadline": "Happy New Year",
+    "cardYear": "2027",
+    "cardWish": "Wishing you good health, serenity, success, and bright fortune all year long.",
+    "cardFooter": "Phnom Penh · Blessings for 2027",
+    "previewLabel": "Live preview of 2027 greeting card",
+    "previewForName": "2027 greeting card for {{name}}",
+    "downloadPng": "Download PNG",
+    "downloading": "Rendering image...",
+    "downloaded": "PNG greeting card downloaded!",
+    "downloadFailed": "Couldn't download the image. Please try again.",
+    "templateLabel": "Choose a template"
+  },
+  "editor": {
+    "tabsLabel": "Card editor sections",
+    "tabTemplates": "Templates",
+    "tabMessage": "Message",
+    "tabStyle": "Colors & Font",
+    "messageLabel": "Card message",
+    "messagePlaceholder": "Write your own wish or pick one from the library below...",
+    "resetMessage": "Reset message",
+    "libraryTitle": "Message library",
+    "libraryHint": "Tap any wish to load it onto your card.",
+    "selectedBadge": "Selected",
+    "bgColorLabel": "Background color",
+    "textColorLabel": "Text color",
+    "fontLabel": "Font style",
+    "pickColor": "Pick custom color",
+    "resetColor": "Default",
+    "resetStyle": "Reset style",
+    "defaultColorNote": "Using template default color",
+    "customColorNote": "Custom color {{color}}",
+    "lowContrastWarning": "Text and background colors look close and may be hard to read. Try increasing the contrast."
+  },
+  "fonts": {
+    "default": {
+      "name": "Auto by language",
+      "desc": "Best match per script"
+    },
+    "kantumruy": {
+      "name": "Kantumruy Pro",
+      "desc": "Clean modern Khmer & Latin"
+    },
+    "moul": {
+      "name": "Moul",
+      "desc": "Ceremonial Khmer display"
+    },
+    "battambang": {
+      "name": "Battambang",
+      "desc": "Classic letter serif"
+    },
+    "playfair": {
+      "name": "Playfair Display",
+      "desc": "Elegant editorial serif"
+    },
+    "noto-sc": {
+      "name": "Noto Sans SC",
+      "desc": "Crisp CJK & Latin sans"
+    }
+  },
+  "messageLibrary": {
+    "categories": {
+      "parents": "Parents",
+      "friends": "Friends",
+      "partner": "Partner",
+      "teacher": "Teacher",
+      "coworkers": "Coworkers"
+    },
+    "items": {
+      "parents": [
+        "Happy New Year 2027, Mom and Dad! Wishing you strong health, long life, and endless peace every single day. Thank you for your love and guidance.",
+        "Thank you for always being my safe harbor. May 2027 fill our home with warm laughter, gentle days, and abundant blessings.",
+        "Wishing both of you radiant health, calm hearts, and reasons to smile every morning throughout 2027."
+      ],
+      "friends": [
+        "Happy New Year 2027, my friend! Here is to bold adventures, good luck, and turning big dreams into real stories.",
+        "Thank you for sticking by me through the past year. Wishing us good health, bright days, and nonstop laughter in 2027!",
+        "May every month of 2027 bring you kindness, energy, and unforgettable memories with the people you love."
+      ],
+      "partner": [
+        "Happy New Year 2027, my love! Thank you for making ordinary days shine. May our bond grow deeper, warmer, and happier each day.",
+        "New year, same favorite person. In 2027, let's keep building sweet memories and walking hand in hand wherever life leads.",
+        "Wishing you joy, gentle peace, and every dream your heart holds. You are the brightest blessing of my year."
+      ],
+      "teacher": [
+        "Happy New Year 2027! Wishing you excellent health, renewed strength, and endless inspiration as you continue guiding your students.",
+        "Thank you for your patience, wisdom, and encouragement. May 2027 reward you with harmony, respect, and bright success.",
+        "Warmest New Year wishes to a wonderful teacher. May peace and good fortune bless both you and your family throughout 2027."
+      ],
+      "coworkers": [
+        "Happy New Year 2027! Thank you for the great teamwork this past year. Wishing our team exciting wins and steady growth ahead.",
+        "May 2027 bring you fresh opportunities, rewarding projects, good health, and a happy balance between work and life.",
+        "Happy New Year! It is a true pleasure working alongside you. Wishing you smooth days and proud milestones in 2027."
+      ]
+    }
+  },
+  "templates": {
+    "lotus-night": {
+      "name": "Golden Lotus Night",
+      "desc": "Night purple sky & blooming lotus"
+    },
+    "angkor-dawn": {
+      "name": "Angkor Horizon",
+      "desc": "Angkor silhouette & golden glow"
+    },
+    "temple-paper": {
+      "name": "Royal Parchment",
+      "desc": "Warm ivory & kbach border motifs"
+    },
+    "lantern-festival": {
+      "name": "Lantern Sky",
+      "desc": "Floating lanterns & firework arcs"
+    },
+    "khmer-traditional": {
+      "name": "Khmer Traditional",
+      "desc": "Pointed temple arch & kbach pillars"
+    },
+    "luxury-gold": {
+      "name": "Luxury Gold",
+      "desc": "Art Deco sunburst & royal medallion"
+    },
+    "romantic": {
+      "name": "Romantic",
+      "desc": "Oval floral wreath & glowing hearts"
+    },
+    "family": {
+      "name": "Family",
+      "desc": "String-light arch & warm cream letter"
+    },
+    "modern": {
+      "name": "Modern",
+      "desc": "Asymmetric poster & bold geometry"
+    }
+  },
+  "copy": "Copy greeting",
+  "copied": "Greeting copied!",
+  "copyFailed": "Couldn't copy. Select the text and copy it by hand.",
+  "share": {
+    "title": "Share Your Card",
+    "subtitle": "The shared link keeps your name, selected template, and language.",
+    "telegram": "Telegram",
+    "facebook": "Facebook",
+    "messenger": "Messenger",
+    "native": "Share",
+    "copyLink": "Copy link",
+    "linkCopied": "Share link copied!",
+    "linkCopyFailed": "Couldn't copy the link. Please copy it from the address bar.",
+    "nativeShared": "Shared successfully!",
+    "nativeFailed": "Couldn't open the share sheet.",
+    "desktopMessengerHint": "On desktop, copy the link or use Share to send it via Messenger."
+  },
+  "music": {
+    "play": "Play music",
+    "pause": "Pause music",
+    "playing": "Playing music",
+    "paused": "Music paused",
+    "loading": "Loading music...",
+    "missing": "Music isn't available yet. Add a music URL or Cloudinary ID in src/config/media.config.js.",
+    "error": "Couldn't play the music. Please check the audio source in the media config."
+  },
+  "footer": {
+    "wish": "Wishing you peace, good health, and joyful moments throughout 2027.",
+    "credit": "Synced to Phnom Penh time (UTC+7)"
+  },
+  "places": {
+    "title": "Countdown Places in Cambodia",
+    "subtitle": "All 25 capital and provinces. Only verified 2027 countdown events are listed as confirmed.",
+    "summary": "{{confirmed}} confirmed · {{total}} total",
+    "searchLabel": "Search province or venue",
+    "searchPlaceholder": "Search Phnom Penh, Siem Reap, venue...",
+    "clearSearch": "Clear search",
+    "provinceFilterLabel": "Filter by province",
+    "allProvinces": "All 25 capital & provinces",
+    "filterAll": "All ({{count}})",
+    "filterConfirmed": "Confirmed ({{count}})",
+    "capitalBadge": "Capital",
+    "confirmedBadge": "Confirmed",
+    "notConfirmedBadge": "Not confirmed",
+    "notAnnounced": "Not announced yet",
+    "socialBadge": "From social media, please check before going",
+    "unconfirmedDesc": "No official 2027 countdown event has been announced for this province yet.",
+    "venueLabel": "Venue",
+    "dateLabel": "Date",
+    "timeLabel": "Time",
+    "openMaps": "Open in Google Maps",
+    "source": "Source",
+    "noSource": "No source yet",
+    "noResults": "No places match your search or filter.",
+    "resetFilters": "Show all",
+    "showingCount": "Showing {{shown}} of {{total}}",
+    "showingRange": "Showing {{start}}-{{end}} of {{total}}",
+    "paginationLabel": "Places pagination",
+    "prevPage": "Previous",
+    "nextPage": "Next",
+    "goToPage": "Page {{page}}"
+  },
+  "media": {
+    "imageUnavailable": "Photo not uploaded yet",
+    "videoUnavailable": "Video not available yet"
+  },
+  "mediaSection": {
+    "title": "Celebration Highlights",
+    "subtitle": "A short clip of the countdown atmosphere. It only starts loading when you scroll near it.",
+    "badge": "Short video · lazy loaded"
+  },
+  "gift": {
+    "ownerToggle": "Add Tea's gift QR",
+    "ownerHintOn": "On: gift=1 is added to copied and shared links, so recipients see the gift button.",
+    "ownerHintOff": "Owner only. Turn on to attach Tea's gift QR (?gift=1) to the links you share.",
+    "sendButton": "Send a gift to Tea (optional)",
+    "modalTitle": "Send a gift to Tea",
+    "modalDesc": "Scan this QR code with your phone to send a gift. Thank you for your kindness!",
+    "qrAlt": "Tea's gift QR code",
+    "close": "Close",
+    "qrUnavailable": "The gift QR code has not been added yet."
+  }
+}

@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --font-body: "Kantumruy Pro", "Noto Sans SC", system-ui, sans-serif;
+  --font-title: "Moul", "Kantumruy Pro", "Noto Sans SC", serif;
+  --color-night: #1b1446;
+  --color-night-deep: #100b2d;
+  --color-night-soft: #271e5c;
+  --color-gold: #f2b632;
+  --color-gold-soft: #f9d976;
+  --color-gold-deep: #c98a18;
+  --color-lotus: #e8578b;
+  --color-lotus-soft: #f497b8;
+  --color-paper: #fff8ea;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+html[lang="km"] {
+  --font-body: "Kantumruy Pro", "Khmer OS Battambang", "Noto Sans Khmer", system-ui, sans-serif;
+  --font-title: "Moul", "Kantumruy Pro", "Khmer OS Muol Light", "Noto Serif Khmer", serif;
+}
+
+html[lang="zh"] {
+  --font-body: "Noto Sans SC", "Kantumruy Pro", "Microsoft YaHei", system-ui, sans-serif;
+  --font-title: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+html[lang="en"],
+html[lang="fr"] {
+  --font-body: "Kantumruy Pro", system-ui, -apple-system, sans-serif;
+  --font-title: "Playfair Display", Georgia, serif;
+}
+
+body {
+  @apply bg-night text-paper font-body leading-relaxed antialiased;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(232, 87, 139, 0.28), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 88% 18%, rgba(242, 182, 50, 0.16), transparent 60%),
+    radial-gradient(ellipse 65% 50% at 10% 72%, rgba(232, 87, 139, 0.14), transparent 65%),
+    linear-gradient(180deg, #1b1446 0%, #140e36 52%, #100b2d 100%);
+  background-attachment: fixed;
+}
+
+/* Subtle decorative starfield layer */
+.starfield {
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 14%, rgba(249, 217, 118, 0.65), transparent),
+    radial-gradient(1px 1px at 26% 32%, rgba(255, 248, 234, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 42% 8%, rgba(244, 151, 184, 0.55), transparent),
+    radial-gradient(1px 1px at 58% 24%, rgba(255, 248, 234, 0.45), transparent),
+    radial-gradient(2px 2px at 74% 12%, rgba(242, 182, 50, 0.6), transparent),
+    radial-gradient(1px 1px at 88% 28%, rgba(255, 248, 234, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 18% 62%, rgba(249, 217, 118, 0.45), transparent),
+    radial-gradient(1px 1px at 82% 58%, rgba(244, 151, 184, 0.45), transparent),
+    radial-gradient(1.5px 1.5px at 34% 84%, rgba(255, 248, 234, 0.4), transparent),
+    radial-gradient(1px 1px at 66% 78%, rgba(242, 182, 50, 0.5), transparent);
+}
+
+/* Khmer Moul display glyphs need extra vertical breathing room */
+html[lang="km"] .font-title {
+  line-height: 1.65;
+}
+
+@keyframes gentle-pulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes tick-pop {
+  0% {
+    transform: translateY(-2px);
+    filter: brightness(1.18);
+  }
+  100% {
+    transform: translateY(0);
+    filter: brightness(1);
+  }
+}
+
+@keyframes star-shimmer {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-gentle-pulse {
+  animation: gentle-pulse 3.2s ease-in-out infinite;
+}
+
+.animate-tick-pop {
+  animation: tick-pop 0.35s ease-out;
+}
+
+.animate-star-shimmer {
+  animation: star-shimmer 4.8s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+
+/* Accessible focus outlines across the app */
+:focus-visible {
+  outline: 2px solid #f2b632;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-gentle-pulse,
+  .animate-tick-pop,
+  .animate-star-shimmer,
+  .animate-float-slow {
+    animation: none !important;
+  }
+}

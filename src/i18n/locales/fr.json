@@ -1,0 +1,260 @@
+{
+  "meta": {
+    "pageTitle": "Bonne année 2027 | Compte à rebours et carte de vœux"
+  },
+  "nav": {
+    "brand": "Cap 2027",
+    "countdown": "Rebours",
+    "card": "Carte",
+    "places": "Lieux",
+    "share": "Partager",
+    "languageLabel": "Choisir la langue",
+    "switchLanguageNext": "Passer la langue en {{next}}"
+  },
+  "title": "Compte à rebours vers 2027",
+  "arrived": "Bonne année 2027 !",
+  "days": "Jours",
+  "hours": "Heures",
+  "minutes": "Minutes",
+  "seconds": "Secondes",
+  "countdown": {
+    "subtitle": "En attendant minuit à Phnom Penh, sous le signe de la joie et de la lumière",
+    "timezone": "Heure de Phnom Penh (UTC+7)",
+    "targetDate": "1er janv. 2027 · 00:00",
+    "arrivedBadge": "La nouvelle année est là",
+    "arrivedSubtitle": "Que 2027 vous apporte une excellente santé, la paix et beaucoup de bonheur.",
+    "progressLabel": "Progression vers 2027"
+  },
+  "fireworks": {
+    "preview": "Voir les feux d'artifice",
+    "stop": "Arrêter les feux",
+    "running": "Les feux d'artifice illuminent le ciel...",
+    "reducedMotion": "Animation réduite activée — célébration étoilée calme affichée.",
+    "midnightBadge": "Bienvenue en 2027"
+  },
+  "cardTitle": "Créer une carte de vœux",
+  "cardSubtitle": "Saisissez un prénom, choisissez un modèle, un message, des couleurs et une police, puis téléchargez en PNG.",
+  "nameLabel": "Nom du destinataire",
+  "namePlaceholder": "Ex. Sokha, Camille...",
+  "clearName": "Effacer le nom",
+  "wish": "Bonne année 2027 ! Je vous souhaite une bonne santé, de la réussite et beaucoup de chance.",
+  "wishWithName": "Pour {{name}}, bonne année 2027 ! Je vous souhaite une bonne santé, de la réussite et beaucoup de chance.",
+  "greeting": {
+    "personalHeading": "Votre message personnalisé",
+    "recipientLabel": "Pour",
+    "cardHeadline": "Bonne année",
+    "cardYear": "2027",
+    "cardWish": "Tous mes vœux de bonne santé, de sérénité, de réussite et de bonheur pour cette nouvelle année.",
+    "cardFooter": "Phnom Penh · Vœux 2027",
+    "previewLabel": "Aperçu en direct de la carte de vœux 2027",
+    "previewForName": "Carte de vœux 2027 pour {{name}}",
+    "downloadPng": "Télécharger en PNG",
+    "downloading": "Création de l'image...",
+    "downloaded": "Carte PNG téléchargée !",
+    "downloadFailed": "Téléchargement impossible. Veuillez réessayer.",
+    "templateLabel": "Choisir un modèle"
+  },
+  "editor": {
+    "tabsLabel": "Sections de l'éditeur de carte",
+    "tabTemplates": "Modèles",
+    "tabMessage": "Message",
+    "tabStyle": "Couleurs & Police",
+    "messageLabel": "Message sur la carte",
+    "messagePlaceholder": "Écrivez votre propre vœu ou choisissez-en un dans la bibliothèque...",
+    "resetMessage": "Réinitialiser",
+    "libraryTitle": "Bibliothèque de messages",
+    "libraryHint": "Touchez un message pour l'appliquer instantanément.",
+    "selectedBadge": "Choisi",
+    "bgColorLabel": "Couleur de fond",
+    "textColorLabel": "Couleur du texte",
+    "fontLabel": "Police",
+    "pickColor": "Choisir une couleur personnalisée",
+    "resetColor": "Défaut",
+    "resetStyle": "Réinitialiser le style",
+    "defaultColorNote": "Couleur par défaut du modèle",
+    "customColorNote": "Couleur personnalisée {{color}}",
+    "lowContrastWarning": "Le texte et le fond sont trop proches. Augmentez le contraste pour une meilleure lisibilité."
+  },
+  "fonts": {
+    "default": {
+      "name": "Auto par langue",
+      "desc": "Adaptée à l'écriture"
+    },
+    "kantumruy": {
+      "name": "Kantumruy Pro",
+      "desc": "Moderne khmer et latin"
+    },
+    "moul": {
+      "name": "Moul",
+      "desc": "Khmer cérémonial"
+    },
+    "battambang": {
+      "name": "Battambang",
+      "desc": "Classique façon lettre"
+    },
+    "playfair": {
+      "name": "Playfair Display",
+      "desc": "Serif élégante"
+    },
+    "noto-sc": {
+      "name": "Noto Sans SC",
+      "desc": "Sans nette CJK & latin"
+    }
+  },
+  "messageLibrary": {
+    "categories": {
+      "parents": "Parents",
+      "friends": "Amis",
+      "partner": "Amour",
+      "teacher": "Professeur",
+      "coworkers": "Collègues"
+    },
+    "items": {
+      "parents": [
+        "Bonne année 2027, maman et papa ! Je vous souhaite une excellente santé, une longue vie et beaucoup de paix chaque jour. Merci pour votre amour.",
+        "Merci d'être toujours mon refuge. Que 2027 remplisse notre maison de rires chaleureux, de douceur et de belles bénédictions.",
+        "Je vous souhaite une santé rayonnante, l'esprit serein et un sourire chaque matin tout au long de cette année 2027."
+      ],
+      "friends": [
+        "Bonne année 2027, mon ami·e ! Que cette année déborde d'aventures, de chance et de rêves réalisés.",
+        "Merci d'avoir été là toute l'année dernière. En 2027, santé, réussites et fous rires sans fin !",
+        "Que chaque mois de 2027 vous apporte bienveillance, énergie et souvenirs inoubliables avec vos proches."
+      ],
+      "partner": [
+        "Bonne année 2027, mon amour ! Merci d'illuminer mes journées ordinaires. Que notre histoire devienne encore plus douce et forte.",
+        "Nouvelle année, même personne préférée. En 2027, continuons à créer de tendres souvenirs main dans la main.",
+        "Je te souhaite bonheur, sérénité et la réalisation de tous tes souhaits. Tu es le plus beau cadeau de mon année."
+      ],
+      "teacher": [
+        "Bonne année 2027 ! Je vous souhaite une excellente santé, beaucoup d'énergie et d'inspiration pour continuer à guider vos élèves.",
+        "Merci pour votre patience, votre sagesse et vos encouragements. Que 2027 vous apporte harmonie et belles réussites.",
+        "Tous mes vœux de paix, de joie et de prospérité à vous et à votre famille pour cette nouvelle année 2027."
+      ],
+      "coworkers": [
+        "Bonne année 2027 ! Merci pour cette belle collaboration tout au long de l'année. Que notre équipe connaisse de beaux succès.",
+        "Que 2027 vous offre de nouvelles opportunités, des projets passionnants, une bonne santé et un bel équilibre vie pro/perso.",
+        "Bonne année ! C'est un vrai plaisir de travailler à vos côtés. Je vous souhaite une année fluide et pleine de fiertés."
+      ]
+    }
+  },
+  "templates": {
+    "lotus-night": {
+      "name": "Lotus d'or nocturne",
+      "desc": "Ciel violet profond et fleur de lotus"
+    },
+    "angkor-dawn": {
+      "name": "Horizon d'Angkor",
+      "desc": "Silhouette d'Angkor et lueur dorée"
+    },
+    "temple-paper": {
+      "name": "Parchemin royal",
+      "desc": "Papier ivoire et bordures kbach"
+    },
+    "lantern-festival": {
+      "name": "Ciel de lanternes",
+      "desc": "Lanternes célestes et feux dorés"
+    },
+    "khmer-traditional": {
+      "name": "Tradition khmère",
+      "desc": "Arche pointue de temple et piliers kbach"
+    },
+    "luxury-gold": {
+      "name": "Or luxueux",
+      "desc": "Rayons Art déco et médaillon royal"
+    },
+    "romantic": {
+      "name": "Romantique",
+      "desc": "Couronne florale ovale et cœurs dorés"
+    },
+    "family": {
+      "name": "Famille",
+      "desc": "Arche guirlande et lettre crème"
+    },
+    "modern": {
+      "name": "Moderne",
+      "desc": "Affiche asymétrique et géométrie"
+    }
+  },
+  "copy": "Copier le message",
+  "copied": "Message copié !",
+  "copyFailed": "Copie impossible. Sélectionnez le texte et copiez-le à la main.",
+  "share": {
+    "title": "Partager votre carte",
+    "subtitle": "Le lien partagé conserve le nom, le modèle choisi et la langue.",
+    "telegram": "Telegram",
+    "facebook": "Facebook",
+    "messenger": "Messenger",
+    "native": "Partager",
+    "copyLink": "Copier le lien",
+    "linkCopied": "Lien de partage copié !",
+    "linkCopyFailed": "Copie du lien impossible. Copiez-le depuis la barre d'adresse.",
+    "nativeShared": "Partage réussi !",
+    "nativeFailed": "Impossible d'ouvrir le menu de partage.",
+    "desktopMessengerHint": "Sur ordinateur, copiez le lien ou utilisez Partager pour l'envoyer via Messenger."
+  },
+  "music": {
+    "play": "Lancer la musique",
+    "pause": "Mettre en pause",
+    "playing": "Musique en cours",
+    "paused": "Musique en pause",
+    "loading": "Chargement de la musique...",
+    "missing": "Aucune musique disponible. Ajoutez une URL musicale ou un ID Cloudinary dans src/config/media.config.js.",
+    "error": "Lecture impossible. Vérifiez la source audio dans la configuration des médias."
+  },
+  "footer": {
+    "wish": "Que 2027 soit une année de paix, de santé et de beaux moments partagés.",
+    "credit": "Synchronisé sur l'heure de Phnom Penh (UTC+7)"
+  },
+  "places": {
+    "title": "Lieux du compte à rebours au Cambodge",
+    "subtitle": "La capitale et les 24 provinces (25 au total). Seuls les événements 2027 vérifiés sont marqués comme confirmés.",
+    "summary": "{{confirmed}} confirmés · {{total}} au total",
+    "searchLabel": "Rechercher une province ou un lieu",
+    "searchPlaceholder": "Rechercher Phnom Penh, Siem Reap, lieu...",
+    "clearSearch": "Effacer la recherche",
+    "provinceFilterLabel": "Filtrer par province",
+    "allProvinces": "Les 25 capitale et provinces",
+    "filterAll": "Tous ({{count}})",
+    "filterConfirmed": "Confirmés ({{count}})",
+    "capitalBadge": "Capitale",
+    "confirmedBadge": "Confirmé",
+    "notConfirmedBadge": "Non confirmé",
+    "notAnnounced": "Pas encore annoncé",
+    "socialBadge": "Vu sur les réseaux sociaux, à vérifier avant de vous y rendre",
+    "unconfirmedDesc": "Aucun événement officiel du compte à rebours 2027 n'a encore été annoncé pour cette province.",
+    "venueLabel": "Lieu",
+    "dateLabel": "Date",
+    "timeLabel": "Horaire",
+    "openMaps": "Ouvrir dans Google Maps",
+    "source": "Source",
+    "noSource": "Aucune source",
+    "noResults": "Aucun lieu ne correspond à votre recherche.",
+    "resetFilters": "Tout afficher",
+    "showingCount": "Affichage de {{shown}} sur {{total}}",
+    "showingRange": "Affichage de {{start}}-{{end}} sur {{total}}",
+    "paginationLabel": "Pagination des lieux",
+    "prevPage": "Précédent",
+    "nextPage": "Suivant",
+    "goToPage": "Page {{page}}"
+  },
+  "media": {
+    "imageUnavailable": "Photo non ajoutée",
+    "videoUnavailable": "Vidéo non disponible"
+  },
+  "mediaSection": {
+    "title": "Meilleurs moments",
+    "subtitle": "Une courte vidéo de l'ambiance du compte à rebours. Son chargement ne démarre qu'à l'approche de la section.",
+    "badge": "Vidéo courte · chargement différé"
+  },
+  "gift": {
+    "ownerToggle": "Ajouter le QR cadeau de Tea",
+    "ownerHintOn": "Activé : gift=1 est ajouté aux liens copiés et partagés ; les destinataires verront le bouton cadeau.",
+    "ownerHintOff": "Réservé au propriétaire. Activez pour joindre le QR cadeau de Tea (?gift=1) aux liens que vous partagez.",
+    "sendButton": "Envoyer un cadeau à Tea (facultatif)",
+    "modalTitle": "Envoyer un cadeau à Tea",
+    "modalDesc": "Scannez ce QR code avec votre téléphone pour envoyer un cadeau. Merci pour votre gentillesse !",
+    "qrAlt": "QR code cadeau de Tea",
+    "close": "Fermer",
+    "qrUnavailable": "Le QR code cadeau n'a pas encore été ajouté."
+  }
+}

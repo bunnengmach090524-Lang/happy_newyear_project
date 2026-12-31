@@ -96,6 +96,17 @@ export default function PlaceCard({ place, lang }) {
           </p>
         )}
 
+        {/* Event poster badge */}
+        {place.poster && (
+          <p className="flex items-start gap-1.5 rounded-lg border border-gold/45 bg-gold/12 px-2.5 py-1.5 text-[11px] font-semibold leading-snug text-gold-soft sm:text-xs">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true">
+              <rect x="4" y="3" width="16" height="18" rx="2" />
+              <path d="M8 8h8M8 12h6M8 16h4" strokeLinecap="round" />
+            </svg>
+            <span>{t('places.posterBadge')}</span>
+          </p>
+        )}
+
         <dl className="space-y-1.5 text-xs sm:text-sm">
           <div className="flex items-start gap-2">
             <dt className="shrink-0 font-semibold text-paper/65">{t('places.venueLabel')}:</dt>

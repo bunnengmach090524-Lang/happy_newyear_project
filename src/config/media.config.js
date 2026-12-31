@@ -62,18 +62,19 @@ export const MEDIA_CONFIG = {
   /* ------------------------------------------------------------------ */
   placeImages: {
     // Phnom Penh
-    'phnom-penh': 'happy-new-year-2027/places/phnom-penh',
-    'phnom-penh-pochentong': 'happy-new-year-2027/places/phnom-penh-pochentong',
+    'phnom-penh': 'https://res.cloudinary.com/qmc4dx8b/image/upload/v1798698396/phnom-penh.jpg',
+    'phnom-penh-pochentong': 'https://res.cloudinary.com/qmc4dx8b/image/upload/v1798698397/phnom-penh-pochentong.jpg',
     'phnom-penh-chamkar-sne-cruise':
-      'happy-new-year-2027/places/phnom-penh-chamkar-sne-cruise',
+      'https://res.cloudinary.com/qmc4dx8b/image/upload/v1798699079/phnom-penh-chamkar-sne-cruise.jpg',
+    'phnom-penh-sun-moon': 'https://res.cloudinary.com/qmc4dx8b/image/upload/v1798698396/phnom-penh-sun-moon.jpg',
 
     // Provinces with countdown events
-    'siem-reap': 'happy-new-year-2027/places/siem-reap',
-    battambang: 'happy-new-year-2027/places/battambang',
-    pailin: 'happy-new-year-2027/places/pailin',
-    'preah-sihanouk': 'happy-new-year-2027/places/preah-sihanouk',
-    kampot: 'happy-new-year-2027/places/kampot',
-    'kampong-speu': 'happy-new-year-2027/places/kampong-speu',
+    'siem-reap': 'https://res.cloudinary.com/qmc4dx8b/image/upload/v1798698397/siem-reap.webp',
+    battambang: 'https://res.cloudinary.com/qmc4dx8b/image/upload/v1798698395/battambang.jpg',
+    pailin: 'https://res.cloudinary.com/qmc4dx8b/image/upload/v1798699076/pailin.jpg',
+    'preah-sihanouk': 'https://res.cloudinary.com/qmc4dx8b/image/upload/v1798699081/preah-sihanouk.jpg',
+    kampot: 'https://res.cloudinary.com/qmc4dx8b/image/upload/v1798698395/kampot.jpg',
+    'kampong-speu': 'https://res.cloudinary.com/qmc4dx8b/image/upload/v1798699075/kampong-speu.jpg',
 
     // Remaining capital/province cards (placeholder artwork until uploaded)
     'banteay-meanchey': 'happy-new-year-2027/places/banteay-meanchey',
@@ -82,7 +83,7 @@ export const MEDIA_CONFIG = {
     'kampong-thom': 'happy-new-year-2027/places/kampong-thom',
     kandal: 'happy-new-year-2027/places/kandal',
     kep: 'happy-new-year-2027/places/kep',
-    'koh-kong': 'happy-new-year-2027/places/koh-kong',
+    'koh-kong': 'https://res.cloudinary.com/qmc4dx8b/image/upload/v1798698397/koh-kong.jpg',
     kratie: 'happy-new-year-2027/places/kratie',
     mondulkiri: 'happy-new-year-2027/places/mondulkiri',
     'oddar-meanchey': 'happy-new-year-2027/places/oddar-meanchey',

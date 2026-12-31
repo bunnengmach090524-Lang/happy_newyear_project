@@ -235,7 +235,8 @@
     "paginationLabel": "ការបែងចែកទំព័រ",
     "prevPage": "មុន",
     "nextPage": "បន្ទាប់",
-    "goToPage": "ទំព័រទី {{page}}"
+    "goToPage": "ទំព័រទី {{page}}",
+    "posterBadge": "ពីផ្ទាំងប្រកាសព្រឹត្តិការណ៍"
   },
   "media": {
     "imageUnavailable": "មិនទាន់មានរូបភាព",

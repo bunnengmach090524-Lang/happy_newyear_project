@@ -235,7 +235,8 @@
     "paginationLabel": "Places pagination",
     "prevPage": "Previous",
     "nextPage": "Next",
-    "goToPage": "Page {{page}}"
+    "goToPage": "Page {{page}}",
+    "posterBadge": "From event poster"
   },
   "media": {
     "imageUnavailable": "Photo not uploaded yet",

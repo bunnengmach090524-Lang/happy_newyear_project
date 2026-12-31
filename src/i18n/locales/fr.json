@@ -235,7 +235,8 @@
     "paginationLabel": "Pagination des lieux",
     "prevPage": "Précédent",
     "nextPage": "Suivant",
-    "goToPage": "Page {{page}}"
+    "goToPage": "Page {{page}}",
+    "posterBadge": "D'après l'affiche de l'événement"
   },
   "media": {
     "imageUnavailable": "Photo non ajoutée",

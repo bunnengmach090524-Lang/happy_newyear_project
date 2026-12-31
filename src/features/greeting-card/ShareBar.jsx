@@ -1,8 +1,6 @@
-import { useMemo, useState } from 'react'
+﻿import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { buildShareUrl } from '../../utils/urlParams'
-import OwnerGiftToggle from '../gift/OwnerGiftToggle'
-import GiftPrompt from '../gift/GiftPrompt'
 
 function isMobileDevice() {
   if (typeof navigator === 'undefined') return false
@@ -41,10 +39,6 @@ export default function ShareBar({
   messageKey = '',
   message = '',
   shareText,
-  ownerUnlocked = false,
-  giftEnabled = false,
-  onGiftEnabledChange,
-  recipientGift = false,
 }) {
   const { t } = useTranslation()
   const [statusKey, setStatusKey] = useState('')
@@ -58,7 +52,6 @@ export default function ShareBar({
     lang,
     messageKey,
     message,
-    gift: giftEnabled,
   })
   const telegramUrl = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`
   const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent(shareText)}`
@@ -165,14 +158,6 @@ export default function ShareBar({
           {t('share.desktopMessengerHint')}
         </p>
       )}
-
-      {/* Owner-only switch (unlocked once via ?owner=1, remembered in localStorage) */}
-      {ownerUnlocked && (
-        <OwnerGiftToggle checked={giftEnabled} onChange={onGiftEnabledChange} />
-      )}
-
-      {/* Recipient gift entry, only for links carrying ?gift=1 */}
-      {recipientGift && <GiftPrompt />}
 
       <p role="status" aria-live="polite" className="mt-3 min-h-5 text-center text-sm font-medium text-gold-soft">
         {statusKey ? t(statusKey) : ''}

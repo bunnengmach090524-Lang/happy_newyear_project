@@ -203,7 +203,7 @@
   },
   "footer": {
     "wish": "Que 2027 soit une année de paix, de santé et de beaux moments partagés.",
-    "credit": "Synchronisé sur l'heure de Phnom Penh (UTC+7)"
+    "credit": "© 2027 Made by Mach Bunneng"
   },
   "places": {
     "title": "Lieux du compte à rebours au Cambodge",
@@ -247,14 +247,15 @@
     "badge": "Vidéo courte · chargement différé"
   },
   "gift": {
-    "ownerToggle": "Ajouter le QR cadeau de Tea",
-    "ownerHintOn": "Activé : gift=1 est ajouté aux liens copiés et partagés ; les destinataires verront le bouton cadeau.",
-    "ownerHintOff": "Réservé au propriétaire. Activez pour joindre le QR cadeau de Tea (?gift=1) aux liens que vous partagez.",
-    "sendButton": "Envoyer un cadeau à Tea (facultatif)",
-    "modalTitle": "Envoyer un cadeau à Tea",
-    "modalDesc": "Scannez ce QR code avec votre téléphone pour envoyer un cadeau. Merci pour votre gentillesse !",
-    "qrAlt": "QR code cadeau de Tea",
+    "sendButton": "Clique ici, voilà ton cadeau !!! 😂",
+    "modalTitle": "Vous voyez le QR ? Un petit cadeau, je suis fauché !!! 😢",
+    "modalDesc": "Scannez ce QR code pour envoyer un cadeau. Merci pour votre gentillesse !",
+    "qrAlt": "QR code cadeau",
     "close": "Fermer",
+    "saveQr": "Enregistrer le QR",
+    "accountNameLabel": "Nom du compte",
+    "accountName": "MACH BUNNENG",
+    "optional": "Facultatif",
     "qrUnavailable": "Le QR code cadeau n'a pas encore été ajouté."
   }
 }

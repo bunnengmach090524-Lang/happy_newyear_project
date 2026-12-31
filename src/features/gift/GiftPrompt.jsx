@@ -1,10 +1,10 @@
-import { useCallback, useState } from 'react'
+﻿import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import GiftQrModal from './GiftQrModal'
 
 /**
- * Recipient-facing optional gift entry. Rendered only when the shared link
- * carries ?gift=1. The button opens the QR modal.
+ * Always-visible gift entry shown above the footer.
+ * Opens the QR popup.
  */
 export default function GiftPrompt() {
   const { t } = useTranslation()
@@ -12,19 +12,19 @@ export default function GiftPrompt() {
   const handleClose = useCallback(() => setOpen(false), [])
 
   return (
-    <div className="mt-5 flex flex-col items-center gap-2 border-t border-gold/20 pt-5">
+    <div className="relative z-10 px-4 pb-2 text-center sm:px-6">
       <button
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full border border-lotus/60 bg-gradient-to-r from-lotus/25 via-gold/20 to-lotus/25 px-6 py-2.5 text-sm font-bold text-paper shadow-lg shadow-lotus/15 transition hover:border-gold hover:from-lotus/40 hover:via-gold/30 hover:to-lotus/40 hover:text-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:text-base"
+        className="inline-flex min-h-[52px] w-full max-w-2xl items-center justify-center gap-2.5 rounded-2xl border border-gold/70 bg-gradient-to-r from-gold via-gold-soft to-gold px-5 py-3.5 text-center text-sm font-bold leading-snug text-night shadow-lg shadow-gold/25 transition hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:w-auto sm:rounded-full sm:px-8 sm:text-base"
       >
         <svg
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
           strokeWidth="2"
-          className="h-5 w-5 shrink-0 text-lotus-soft transition group-hover:scale-110 group-hover:text-gold-soft"
+          className="h-5 w-5 shrink-0"
           aria-hidden="true"
         >
           <rect x="3" y="8" width="18" height="13" rx="2" />
@@ -35,7 +35,7 @@ export default function GiftPrompt() {
             strokeLinejoin="round"
           />
         </svg>
-        <span>{t('gift.sendButton')}</span>
+        <span className="min-w-0 whitespace-normal break-words text-balance">{t('gift.sendButton')}</span>
       </button>
 
       <GiftQrModal open={open} onClose={handleClose} />

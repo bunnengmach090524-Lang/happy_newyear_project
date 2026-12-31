@@ -203,7 +203,7 @@
   },
   "footer": {
     "wish": "Wishing you peace, good health, and joyful moments throughout 2027.",
-    "credit": "Synced to Phnom Penh time (UTC+7)"
+    "credit": "© 2027 Made by Mach Bunneng"
   },
   "places": {
     "title": "Countdown Places in Cambodia",
@@ -247,14 +247,15 @@
     "badge": "Short video · lazy loaded"
   },
   "gift": {
-    "ownerToggle": "Add Tea's gift QR",
-    "ownerHintOn": "On: gift=1 is added to copied and shared links, so recipients see the gift button.",
-    "ownerHintOff": "Owner only. Turn on to attach Tea's gift QR (?gift=1) to the links you share.",
-    "sendButton": "Send a gift to Tea (optional)",
-    "modalTitle": "Send a gift to Tea",
-    "modalDesc": "Scan this QR code with your phone to send a gift. Thank you for your kindness!",
-    "qrAlt": "Tea's gift QR code",
+    "sendButton": "Click here, there's your gift!!! 😂",
+    "modalTitle": "Seen the QR? Send me some pocket money, I'm broke!!! 😢",
+    "modalDesc": "Scan this QR code to send a gift. Thank you for your kindness!",
+    "qrAlt": "Gift QR code",
     "close": "Close",
+    "saveQr": "Save QR",
+    "accountNameLabel": "Account name",
+    "accountName": "MACH BUNNENG",
+    "optional": "Optional",
     "qrUnavailable": "The gift QR code has not been added yet."
   }
 }

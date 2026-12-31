@@ -33,7 +33,7 @@ export const MEDIA_CONFIG = {
   /*   music: 'audio/my-song.mp3',                    (file in /public)   */
   /*   music: '',                                     (music unavailable) */
   /* ------------------------------------------------------------------ */
-  music: 'happy-new-year-2027/audio/new-year',
+  music: 'https://res.cloudinary.com/qmc4dx8b/video/upload/v1798693067/music-countdown.mp3',
 
   /* ------------------------------------------------------------------ */
   /* Short celebration clip for the lazy-loaded "Highlights" section.   */
@@ -41,14 +41,14 @@ export const MEDIA_CONFIG = {
   /* A small placeholder clip ships in /public/media; replace it with    */
   /* your Cloudinary URL/public ID (or set to '' for the fallback tile). */
   /* ------------------------------------------------------------------ */
-  video: 'media/new-year-highlights.mp4',
-  videoPoster: '', // Optional poster image URL / public ID / /public path.
+  video: 'https://res.cloudinary.com/qmc4dx8b/video/upload/v1798693022/video-fireworks.mp4',
+  videoPoster: 'https://res.cloudinary.com/qmc4dx8b/video/upload/v1798693022/video-fireworks.mp4', // Optional poster image URL / public ID / /public path.
 
   /* ------------------------------------------------------------------ */
-  /* Tea's gift QR code, shown to recipients when a share link carries   */
-  /* ?gift=1. Replace the placeholder file with the real QR image.       */
+  /* Gift QR code, shown to all visitors in the gift popup.              */
+  /* Replace the file with the real QR image.                            */
   /* ------------------------------------------------------------------ */
-  giftQr: 'images/gift-qr.png',
+  giftQr: 'images/gift-qr.jpg',
 
   /* ------------------------------------------------------------------ */
   /* Place card photos, keyed by place id.                               */

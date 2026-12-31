@@ -203,7 +203,7 @@
   },
   "footer": {
     "wish": "祝愿您在2027年平安喜乐、健康顺遂、梦想成真。",
-    "credit": "以金边时间 (UTC+7) 为准"
+    "credit": "© 2027 Made by Mach Bunneng"
   },
   "places": {
     "title": "柬埔寨跨年倒计时地点",
@@ -247,14 +247,15 @@
     "badge": "短视频 · 懒加载"
   },
   "gift": {
-    "ownerToggle": "添加 Tea 的礼物二维码",
-    "ownerHintOn": "已开启：复制和分享的链接将附带 gift=1，收件人会看到礼物按钮。",
-    "ownerHintOff": "仅站长可见。开启后可在您分享的链接中附带 Tea 的礼物二维码（?gift=1）。",
-    "sendButton": "给 Tea 送一份礼物（可选）",
-    "modalTitle": "给 Tea 送礼物",
-    "modalDesc": "用手机扫描此二维码即可送出礼物。感谢您的心意！",
-    "qrAlt": "Tea 的礼物二维码",
+    "sendButton": "点一下就看到礼物啦！！！😂",
+    "modalTitle": "看到二维码了就打赏点零花钱吧，我没钱啦！！！😢",
+    "modalDesc": "扫描此二维码即可送出小礼物。感谢您的好意！",
+    "qrAlt": "礼物二维码",
     "close": "关闭",
+    "saveQr": "保存二维码",
+    "accountNameLabel": "账户名称",
+    "accountName": "MACH BUNNENG",
+    "optional": "可选",
     "qrUnavailable": "礼物二维码尚未添加。"
   }
 }

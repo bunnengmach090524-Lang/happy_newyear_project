@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+﻿import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Countdown from '../features/countdown/Countdown'
 import FireworksCanvas from '../features/fireworks/FireworksCanvas'
@@ -6,13 +6,12 @@ import GreetingCard from '../features/greeting-card/GreetingCard'
 import ShareBar from '../features/greeting-card/ShareBar'
 import CountdownPlaces from '../features/places/CountdownPlaces'
 import HighlightsSection from '../features/media/HighlightsSection'
+import GiftPrompt from '../features/gift/GiftPrompt'
 import { KbachDivider } from '../components/ui/Ornament'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import {
   DEFAULT_FONT,
   getInitialCardParams,
-  getInitialGiftFlag,
-  getInitialOwnerMode,
   isValidMessageKey,
   normalizeMessage,
   normalizeName,
@@ -33,12 +32,6 @@ export default function Home() {
   const [textColor, setTextColor] = useState('')
   const [fontId, setFontId] = useState(DEFAULT_FONT)
   const [fireworksActive, setFireworksActive] = useState(false)
-
-  // Gift QR: owner switch visibility (?owner=1, remembered) and recipient
-  // entry (?gift=1). The owner switch defaults to OFF on every visit.
-  const [ownerUnlocked] = useState(() => getInitialOwnerMode())
-  const [recipientGift] = useState(() => getInitialGiftFlag())
-  const [giftEnabled, setGiftEnabled] = useState(false)
 
   const cleanName = normalizeName(nameInput)
   const cleanMessage = selectedMessageKey ? '' : normalizeMessage(customMessage)
@@ -140,16 +133,14 @@ export default function Home() {
           messageKey={selectedMessageKey}
           message={cleanMessage}
           shareText={shareText}
-          ownerUnlocked={ownerUnlocked}
-          giftEnabled={giftEnabled}
-          onGiftEnabledChange={setGiftEnabled}
-          recipientGift={recipientGift}
         />
 
         <HighlightsSection />
 
         <CountdownPlaces />
       </main>
+
+      <GiftPrompt />
 
       <footer className="relative z-10 border-t border-gold/20 bg-night-deep/65 px-4 py-8 text-center">
         <KbachDivider className="mb-4" />

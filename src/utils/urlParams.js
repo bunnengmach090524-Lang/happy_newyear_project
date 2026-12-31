@@ -1,11 +1,8 @@
-import { MESSAGE_CATEGORIES } from '../features/greeting-card/messageLibrary'
+﻿import { MESSAGE_CATEGORIES } from '../features/greeting-card/messageLibrary'
 
 export const SUPPORTED_LANGS = ['km', 'en', 'zh', 'fr']
 export const DEFAULT_LANG = 'km'
 export const LANG_STORAGE_KEY = 'happy-new-year-2027:lang'
-export const OWNER_STORAGE_KEY = 'happy-new-year-2027:owner-unlocked'
-export const OWNER_PARAM = 'owner'
-export const GIFT_PARAM = 'gift'
 
 export const TEMPLATE_IDS = [
   'lotus-night',
@@ -112,50 +109,6 @@ export function getInitialLang() {
   return getStoredLang() || DEFAULT_LANG
 }
 
-/* ------------------------------------------------------------------ */
-/* Owner-only gift QR toggle                                          */
-/* ------------------------------------------------------------------ */
-
-/** True once this browser has opened the site with ?owner=1 (remembered). */
-export function isOwnerUnlocked() {
-  if (typeof window === 'undefined') return false
-  try {
-    return window.localStorage.getItem(OWNER_STORAGE_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-
-export function unlockOwnerMode() {
-  if (typeof window === 'undefined') return
-  try {
-    window.localStorage.setItem(OWNER_STORAGE_KEY, '1')
-  } catch {
-    // Storage unavailable (private mode etc.) — owner mode lasts this session.
-  }
-}
-
-/**
- * Opening ?owner=1 unlocks the owner controls permanently for this browser;
- * otherwise the remembered unlock state is used.
- */
-export function getInitialOwnerMode() {
-  if (typeof window === 'undefined') return false
-  const params = new URLSearchParams(window.location.search)
-  if (params.get(OWNER_PARAM) === '1') {
-    unlockOwnerMode()
-    return true
-  }
-  return isOwnerUnlocked()
-}
-
-/** Recipient links carry ?gift=1 to reveal the optional gift button. */
-export function getInitialGiftFlag() {
-  if (typeof window === 'undefined') return false
-  const params = new URLSearchParams(window.location.search)
-  return params.get(GIFT_PARAM) === '1'
-}
-
 export function getInitialCardParams() {
   if (typeof window === 'undefined') {
     return { name: '', template: DEFAULT_TEMPLATE, messageKey: '', message: '' }
@@ -237,20 +190,14 @@ export function buildShareUrl({
   lang,
   messageKey = '',
   message = '',
-  gift = false,
 }) {
   const url = new URL(window.location.href)
   applyCardParamsToUrl(url, { name, template, lang, messageKey, message })
   // Never include the Countdown Places pagination param in greeting card share links.
   url.searchParams.delete('page')
-  // Owner-only unlock must never leak into shared links.
-  url.searchParams.delete(OWNER_PARAM)
-  // The gift QR is attached only when the owner switch is on.
-  if (gift) {
-    url.searchParams.set(GIFT_PARAM, '1')
-  } else {
-    url.searchParams.delete(GIFT_PARAM)
-  }
+  // Strip legacy owner/gift params from shared links.
+  url.searchParams.delete('owner')
+  url.searchParams.delete('gift')
   url.hash = ''
   return url.toString()
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { MEDIA_CONFIG } from '../../config/media.config'
@@ -13,6 +13,7 @@ export function GiftQrDialog({ onClose }) {
   const { t } = useTranslation()
   const closeButtonRef = useRef(null)
   const [imageFailed, setImageFailed] = useState(false)
+  const [saving, setSaving] = useState(false)
 
   const qrRef = (MEDIA_CONFIG.giftQr || '').trim()
   const qrKind = classifyMediaRef(qrRef)
@@ -44,6 +45,30 @@ export function GiftQrDialog({ onClose }) {
     }
   }, [onClose])
 
+  const handleSaveQr = async () => {
+    if (!qrSrc || saving) return
+    setSaving(true)
+    try {
+      const response = await fetch(qrSrc)
+      if (!response.ok) throw new Error('Failed to fetch QR image')
+      const blob = await response.blob()
+      const blobUrl = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      const ext = (blob.type && blob.type.split('/')[1]) || 'jpg'
+      link.href = blobUrl
+      link.download = `gift-qr.${ext === 'jpeg' ? 'jpg' : ext}`
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+      URL.revokeObjectURL(blobUrl)
+    } catch {
+      // Fallback: open the image in a new tab so the user can save manually.
+      window.open(qrSrc, '_blank', 'noopener,noreferrer')
+    } finally {
+      setSaving(false)
+    }
+  }
+
   return (
     <div
       className="fixed inset-0 z-[70] flex items-center justify-center bg-night-deep/80 p-4 backdrop-blur-sm"
@@ -57,41 +82,28 @@ export function GiftQrDialog({ onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="gift-qr-title"
-        aria-describedby="gift-qr-desc"
-        className="relative w-full max-w-sm rounded-3xl border border-gold/45 bg-night-soft p-5 text-center shadow-2xl shadow-black/60 sm:p-6"
+        className="relative my-auto w-full max-w-sm overflow-y-auto rounded-3xl border border-gold/45 bg-night-soft p-4 text-center shadow-2xl shadow-black/60 sm:p-5"
+        style={{ maxHeight: '90dvh' }}
       >
         <button
           ref={closeButtonRef}
           type="button"
           onClick={onClose}
           aria-label={t('gift.close')}
-          className="absolute top-3 right-3 inline-flex h-10 w-10 items-center justify-center rounded-full border border-paper/25 bg-night-deep/70 text-xl leading-none text-paper/85 transition hover:border-lotus hover:text-lotus-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          className="absolute top-2.5 right-2.5 inline-flex h-10 w-10 items-center justify-center rounded-full border border-paper/25 bg-night-deep/70 text-xl leading-none text-paper/85 transition hover:border-lotus hover:text-lotus-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
         >
-          <span aria-hidden="true">×</span>
+          <span aria-hidden="true">&times;</span>
         </button>
 
-        <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full border border-gold/40 bg-gold/15">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            className="h-6 w-6 text-gold-soft"
-            aria-hidden="true"
-          >
-            <rect x="3" y="8" width="18" height="13" rx="2" />
-            <path d="M12 8v13M3 12h18M12 8S10.5 3.5 8 3.5 5.5 6 7 7.5 12 8 12 8Zm0 0s1.5-4.5 4-4.5S18.5 6 17 7.5 12 8 12 8Z" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </div>
-
-        <h2 id="gift-qr-title" className="font-title text-xl text-gold sm:text-2xl">
-          {t('gift.modalTitle')}
-        </h2>
-        <p id="gift-qr-desc" className="mx-auto mt-1.5 max-w-xs text-xs leading-relaxed text-paper/80 sm:text-sm">
-          {t('gift.modalDesc')}
+        <p className="mb-1 pr-10 pl-10 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-soft/80">
+          {t('gift.optional')}
         </p>
 
-        <div className="mx-auto mt-4 w-full max-w-[280px] overflow-hidden rounded-2xl border-4 border-paper bg-paper p-2 shadow-inner">
+        <h2 id="gift-qr-title" className="px-10 font-title text-base leading-snug text-gold text-balance break-words sm:text-lg">
+          {t('gift.modalTitle')}
+        </h2>
+
+        <div className="mx-auto mt-3 inline-flex max-w-full overflow-hidden rounded-2xl border-4 border-paper bg-paper p-2 shadow-inner">
           {showQrImage ? (
             <img
               src={qrSrc}
@@ -100,27 +112,48 @@ export function GiftQrDialog({ onClose }) {
               height={512}
               decoding="async"
               onError={() => setImageFailed(true)}
-              className="h-auto w-full rounded-lg object-contain"
+              className="mx-auto block h-auto max-h-[50dvh] w-auto max-w-full rounded-lg object-contain"
             />
           ) : (
             <div
               role="img"
               aria-label={t('gift.qrAlt')}
-              className="flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-lg bg-gradient-to-br from-[#2d1858] via-[#1b1446] to-[#3f1642] px-4 text-center"
+              className="flex aspect-square w-[min(280px,70vw)] max-h-[50dvh] flex-col items-center justify-center gap-2 rounded-lg bg-gradient-to-br from-[#2d1858] via-[#1b1446] to-[#3f1642] px-4 text-center"
             >
-              <LotusEmblem className="h-12 w-12 opacity-90" />
+              <LotusEmblem className="h-10 w-10 opacity-90" />
               <p className="text-xs font-semibold text-gold-soft">{t('gift.qrUnavailable')}</p>
             </div>
           )}
         </div>
 
-        <button
-          type="button"
-          onClick={onClose}
-          className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-full border border-gold/65 bg-gold px-6 py-2 text-sm font-bold text-night shadow-md shadow-gold/20 transition hover:bg-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-        >
-          {t('gift.close')}
-        </button>
+        <p className="mt-3 text-sm font-semibold text-paper">
+          <span className="text-paper/75">{t('gift.accountNameLabel')}:</span>{' '}
+          <span className="text-gold-soft">{t('gift.accountName')}</span>
+        </p>
+
+        <div className="mt-4 flex flex-col items-center justify-center gap-2 sm:flex-row">
+          {showQrImage && (
+            <button
+              type="button"
+              onClick={handleSaveQr}
+              disabled={saving}
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-gold/65 bg-gold px-5 py-2 text-sm font-bold text-night shadow-md shadow-gold/20 transition hover:bg-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4" aria-hidden="true">
+                <path d="M12 3v12m0 0 4-4m-4 4-4-4" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M5 17v2h14v-2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <span>{t('gift.saveQr')}</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-paper/30 bg-transparent px-5 py-2 text-sm font-semibold text-paper/90 transition hover:border-gold/60 hover:text-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:w-auto"
+          >
+            {t('gift.close')}
+          </button>
+        </div>
       </div>
     </div>
   )

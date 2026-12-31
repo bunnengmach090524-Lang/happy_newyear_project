@@ -1096,7 +1096,7 @@ export function drawTemplateBackground(ctx, templateId, w, h, bgOverride = null)
     // Thick headline pill badge rendered behind left-aligned headline (drawn cleanly in renderer too)
     ctx.fillStyle = '#f2b632'
     ctx.beginPath()
-    ctx.roundRect(122, 232, 540, 74, 37)
+    ctx.roundRect(122, 232, 540, 96, 48)
     ctx.fill()
 
     // Thin outer poster margin rule

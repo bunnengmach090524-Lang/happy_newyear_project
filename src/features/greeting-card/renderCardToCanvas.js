@@ -301,13 +301,13 @@ function getTemplateLayout(templateId) {
       return {
         align: 'center',
         x: CARD_WIDTH / 2,
-        headlineY: 162,
+        headlineY: 154,
         headlineMaxW: 860,
-        yearY: 294,
+        yearY: 314,
         yearMaxW: 880,
         yearScale: 1,
-        dividerY: 398,
-        recipientStartY: 424,
+        dividerY: 418,
+        recipientStartY: 444,
         recipientMaxW: 780,
         wishMaxW: 800,
         wishMinTopPad: 36,
@@ -318,13 +318,13 @@ function getTemplateLayout(templateId) {
       return {
         align: 'center',
         x: CARD_WIDTH / 2,
-        headlineY: 234,
+        headlineY: 226,
         headlineMaxW: 840,
-        yearY: 368,
+        yearY: 388,
         yearMaxW: 860,
         yearScale: 1,
-        dividerY: 474,
-        recipientStartY: 500,
+        dividerY: 494,
+        recipientStartY: 520,
         recipientMaxW: 780,
         wishMaxW: 790,
         wishMinTopPad: 42,
@@ -335,13 +335,13 @@ function getTemplateLayout(templateId) {
       return {
         align: 'center',
         x: CARD_WIDTH / 2,
-        headlineY: 222,
+        headlineY: 214,
         headlineMaxW: 800,
-        yearY: 356,
+        yearY: 376,
         yearMaxW: 820,
         yearScale: 0.96,
-        dividerY: 460,
-        recipientStartY: 486,
+        dividerY: 480,
+        recipientStartY: 506,
         recipientMaxW: 720,
         wishMaxW: 740,
         wishMinTopPad: 38,
@@ -352,13 +352,13 @@ function getTemplateLayout(templateId) {
       return {
         align: 'center',
         x: CARD_WIDTH / 2,
-        headlineY: 256,
+        headlineY: 248,
         headlineMaxW: 690,
-        yearY: 386,
+        yearY: 406,
         yearMaxW: 720,
         yearScale: 0.92,
-        dividerY: 492,
-        recipientStartY: 520,
+        dividerY: 512,
+        recipientStartY: 540,
         recipientMaxW: 670,
         wishMaxW: 690,
         wishMinTopPad: 38,
@@ -369,13 +369,13 @@ function getTemplateLayout(templateId) {
       return {
         align: 'center',
         x: CARD_WIDTH / 2,
-        headlineY: 184,
+        headlineY: 176,
         headlineMaxW: 820,
-        yearY: 414,
+        yearY: 434,
         yearMaxW: 258,
         yearScale: 0.62,
         dividerY: null,
-        recipientStartY: 660,
+        recipientStartY: 680,
         recipientMaxW: 700,
         wishMaxW: 736,
         wishMinTopPad: 40,
@@ -386,13 +386,13 @@ function getTemplateLayout(templateId) {
       return {
         align: 'center',
         x: CARD_WIDTH / 2,
-        headlineY: 266,
+        headlineY: 258,
         headlineMaxW: 660,
-        yearY: 394,
+        yearY: 414,
         yearMaxW: 700,
         yearScale: 0.9,
-        dividerY: 492,
-        recipientStartY: 518,
+        dividerY: 512,
+        recipientStartY: 538,
         recipientMaxW: 640,
         wishMaxW: 660,
         wishMinTopPad: 36,
@@ -403,13 +403,13 @@ function getTemplateLayout(templateId) {
       return {
         align: 'center',
         x: CARD_WIDTH / 2,
-        headlineY: 262,
+        headlineY: 254,
         headlineMaxW: 840,
-        yearY: 438,
+        yearY: 458,
         yearMaxW: 344,
         yearScale: 0.56,
         dividerY: null,
-        recipientStartY: 568,
+        recipientStartY: 588,
         recipientMaxW: 760,
         wishMaxW: 796,
         wishMinTopPad: 42,
@@ -420,30 +420,30 @@ function getTemplateLayout(templateId) {
       return {
         align: 'left',
         x: 126,
-        headlineY: 269,
+        headlineY: 280,
         headlineMaxW: 480,
-        yearY: 408,
+        yearY: 448,
         yearMaxW: 740,
         yearScale: 1.02,
-        dividerY: 494,
-        recipientStartY: 526,
+        dividerY: 532,
+        recipientStartY: 562,
         recipientMaxW: 720,
         wishMaxW: 748,
         wishMinTopPad: 44,
-        wishBottomY: 1132,
-        footerY: 1222,
+        wishBottomY: 1140,
+        footerY: 1228,
       }
     default: // lotus-night
       return {
         align: 'center',
         x: CARD_WIDTH / 2,
-        headlineY: 204,
+        headlineY: 196,
         headlineMaxW: 860,
-        yearY: 336,
+        yearY: 356,
         yearMaxW: 880,
         yearScale: 1,
-        dividerY: 442,
-        recipientStartY: 468,
+        dividerY: 462,
+        recipientStartY: 488,
         recipientMaxW: 780,
         wishMaxW: 810,
         wishMinTopPad: 40,
@@ -499,11 +499,11 @@ export function renderGreetingCard(
 
   // Modern thick lotus-to-gold bar under year
   if (template.id === 'modern') {
-    const barGrad = ctx.createLinearGradient(126, 492, 420, 492)
+    const barGrad = ctx.createLinearGradient(126, 532, 420, 532)
     barGrad.addColorStop(0, '#e8578b')
     barGrad.addColorStop(1, '#f2b632')
     ctx.fillStyle = barGrad
-    ctx.fillRect(126, 488, 280, 10)
+    ctx.fillRect(126, 528, 280, 10)
   }
 
   // 2. Headline
@@ -517,8 +517,14 @@ export function renderGreetingCard(
     ctx.shadowBlur = 14
     ctx.shadowOffsetY = 3
   }
-  const headlineX = template.id === 'modern' ? 152 : layout.x
-  ctx.fillText(copy.headline, headlineX, layout.headlineY, layout.headlineMaxW)
+  if (template.id === 'modern') {
+    ctx.textAlign = 'center'
+  }
+  const headlineX = template.id === 'modern' ? 122 + 270 : layout.x
+  ctx.fillText(copy.headline, headlineX, layout.headlineY, template.id === 'modern' ? 500 : layout.headlineMaxW)
+  if (template.id === 'modern') {
+    ctx.textAlign = layout.align
+  }
   ctx.shadowColor = 'transparent'
   ctx.shadowBlur = 0
   ctx.shadowOffsetY = 0

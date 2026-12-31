@@ -1,153 +1,18 @@
-import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MEDIA_CONFIG } from '../../config/media.config'
-import {
-  classifyMediaRef,
-  getCloudinaryAudioUrl,
-  isCloudinaryConfigured,
-  resolveMediaUrl,
-} from '../../services/cloudinary'
 
 /**
- * Resolve the single configured background-music reference into playable URLs.
- * The music source is managed in src/config/media.config.js and replaces the
- * old public/audio/new-year.mp3 lookup. An empty/missing reference yields no
- * candidates, so the toggle shows the gentle "music unavailable" status.
+ * Music toggle button. Audio playback is coordinated by `useCelebrationAudio`
+ * (see src/hooks/useCelebrationAudio.js) so countdown music and fireworks
+ * sound never overlap.
  */
-function getAudioCandidates() {
-  const ref = MEDIA_CONFIG.music
-  const kind = classifyMediaRef(ref)
-  if (kind === 'empty') return []
-
-  if (kind === 'cloudinary') {
-    if (!isCloudinaryConfigured()) return []
-    const cloudUrl = getCloudinaryAudioUrl(ref.trim())
-    return cloudUrl ? [cloudUrl] : []
-  }
-
-  // Direct https URL or a file shipped in /public.
-  const directUrl = resolveMediaUrl(ref, 'video')
-  return directUrl ? [directUrl] : []
-}
-
-export default function MusicToggle({ onStatusChange }) {
+export default function MusicToggle({ isPlaying, isLoading, onToggle }) {
   const { t } = useTranslation()
-  const audioRef = useRef(null)
-  const resolvedSrcRef = useRef('')
-  const [isPlaying, setIsPlaying] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
-
-  useEffect(() => {
-    return () => {
-      if (audioRef.current) {
-        audioRef.current.pause()
-        audioRef.current.src = ''
-        audioRef.current = null
-      }
-    }
-  }, [])
-
-  const notify = (key) => {
-    onStatusChange?.(key)
-  }
-
-  const ensureAudio = () => {
-    if (audioRef.current) return audioRef.current
-    const audio = new Audio()
-    audio.loop = true
-    audio.preload = 'none'
-    // No crossOrigin attribute: music is playback-only (never drawn to canvas),
-    // and this keeps arbitrary third-party URLs working without CORS headers.
-    audio.volume = 0.55
-    audio.addEventListener('error', () => {
-      resolvedSrcRef.current = ''
-      setIsPlaying(false)
-      setIsLoading(false)
-      notify('music.missing')
-    })
-    audio.addEventListener('pause', () => {
-      setIsPlaying(false)
-    })
-    audio.addEventListener('play', () => {
-      setIsPlaying(true)
-      setIsLoading(false)
-    })
-    audioRef.current = audio
-    return audio
-  }
-
-  const checkAudioAvailable = async (url) => {
-    try {
-      const response = await fetch(url, { method: 'HEAD', cache: 'no-store' })
-      if (!response.ok) return false
-      const contentType = (response.headers.get('content-type') || '').toLowerCase()
-      // Guard against Vite / SPA dev servers returning index.html with HTTP 200.
-      if (contentType.includes('text/html') || contentType.includes('application/json')) {
-        return false
-      }
-      return (
-        contentType === '' ||
-        contentType.startsWith('audio/') ||
-        contentType.startsWith('video/') ||
-        contentType.includes('octet-stream')
-      )
-    } catch {
-      return false
-    }
-  }
-
-  const resolvePlayableSource = async () => {
-    const candidates = getAudioCandidates()
-    for (const url of candidates) {
-      const ok = await checkAudioAvailable(url)
-      if (ok) return url
-    }
-    return ''
-  }
-
-  const handleToggle = async () => {
-    const audio = ensureAudio()
-
-    if (isPlaying) {
-      audio.pause()
-      setIsPlaying(false)
-      notify('music.paused')
-      return
-    }
-
-    setIsLoading(true)
-    notify('music.loading')
-
-    if (!resolvedSrcRef.current) {
-      const foundUrl = await resolvePlayableSource()
-      if (!foundUrl) {
-        setIsLoading(false)
-        setIsPlaying(false)
-        notify('music.missing')
-        return
-      }
-      audio.src = foundUrl
-      resolvedSrcRef.current = foundUrl
-    }
-
-    try {
-      await audio.play()
-      setIsPlaying(true)
-      notify('music.playing')
-    } catch {
-      setIsPlaying(false)
-      notify('music.error')
-    } finally {
-      setIsLoading(false)
-    }
-  }
-
   const label = isPlaying ? t('music.pause') : t('music.play')
 
   return (
     <button
       type="button"
-      onClick={handleToggle}
+      onClick={onToggle}
       disabled={isLoading}
       aria-pressed={isPlaying}
       aria-label={label}

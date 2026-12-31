@@ -82,7 +82,13 @@ function FlagIcon({ code }) {
   }
 }
 
-export default function Navbar({ musicStatusKey, onMusicStatusChange }) {
+export default function Navbar({
+  musicStatusKey,
+  onMusicStatusChange,
+  isMusicPlaying,
+  isMusicLoading,
+  onToggleMusic,
+}) {
   const { i18n, t } = useTranslation()
   const activeLang = i18n.resolvedLanguage || i18n.language
   const currentIndex = Math.max(
@@ -147,7 +153,11 @@ export default function Navbar({ musicStatusKey, onMusicStatusChange }) {
 
         {/* Controls: Music + single fixed-width cycling Language button */}
         <div className="flex shrink-0 items-center gap-2">
-          <MusicToggle onStatusChange={onMusicStatusChange} />
+          <MusicToggle
+            isPlaying={isMusicPlaying}
+            isLoading={isMusicLoading}
+            onToggle={onToggleMusic}
+          />
 
           <button
             type="button"

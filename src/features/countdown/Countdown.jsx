@@ -10,6 +10,8 @@ export default function Countdown({
   fireworksActive,
   reducedMotion,
   onToggleFireworks,
+  fireworksSoundBlocked,
+  onUnlockFireworksSound,
 }) {
   const { t } = useTranslation()
   const { isArrived, progress, units } = useCountdown()
@@ -148,6 +150,20 @@ export default function Countdown({
               : t('fireworks.running')
             : ''}
         </p>
+
+        {fireworksActive && fireworksSoundBlocked && !reducedMotion && (
+          <button
+            type="button"
+            onClick={onUnlockFireworksSound}
+            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-gold/70 bg-night-soft/90 px-4 py-2 text-xs font-semibold text-gold-soft shadow-sm transition hover:bg-gold/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:text-sm"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4 shrink-0" aria-hidden="true">
+              <path d="M3 10v4a1 1 0 0 0 1 1h2.6L11 19V5L6.6 9H4a1 1 0 0 0-1 1Z" />
+              <path d="M15.5 8.5a4 4 0 0 1 0 7M18.2 6a7.5 7.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+            <span>{t('fireworks.tapForSound')}</span>
+          </button>
+        )}
       </div>
     </section>
   )

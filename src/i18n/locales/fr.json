@@ -30,7 +30,8 @@
     "stop": "Arrêter les feux",
     "running": "Les feux d'artifice illuminent le ciel...",
     "reducedMotion": "Animation réduite activée — célébration étoilée calme affichée.",
-    "midnightBadge": "Bienvenue en 2027"
+    "midnightBadge": "Bienvenue en 2027",
+    "tapForSound": "Touchez pour activer le son"
   },
   "cardTitle": "Créer une carte de vœux",
   "cardSubtitle": "Saisissez un prénom, choisissez un modèle, un message, des couleurs et une police, puis téléchargez en PNG.",

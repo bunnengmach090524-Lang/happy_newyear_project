@@ -7,7 +7,6 @@ import ShareBar from '../features/greeting-card/ShareBar'
 import CountdownPlaces from '../features/places/CountdownPlaces'
 import HighlightsSection from '../features/media/HighlightsSection'
 import { KbachDivider } from '../components/ui/Ornament'
-import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import {
   DEFAULT_FONT,
   getInitialCardParams,
@@ -19,10 +18,17 @@ import {
   syncUrlParams,
 } from '../utils/urlParams'
 
-export default function Home() {
+export default function Home({
+  fireworksActive,
+  reducedMotion,
+  onMidnight,
+  onToggleFireworks,
+  onAutoStopFireworks,
+  fireworksSoundBlocked,
+  onUnlockFireworksSound,
+}) {
   const { t, i18n } = useTranslation()
   const lang = i18n.resolvedLanguage || i18n.language || 'km'
-  const reducedMotion = usePrefersReducedMotion()
 
   const [initial] = useState(() => getInitialCardParams())
   const [nameInput, setNameInput] = useState(initial.name)
@@ -32,7 +38,6 @@ export default function Home() {
   const [bgColor, setBgColor] = useState('')
   const [textColor, setTextColor] = useState('')
   const [fontId, setFontId] = useState(DEFAULT_FONT)
-  const [fireworksActive, setFireworksActive] = useState(false)
 
   // Gift QR: owner switch visibility (?owner=1, remembered) and recipient
   // entry (?gift=1). The owner switch defaults to OFF on every visit.
@@ -84,32 +89,22 @@ export default function Home() {
     setFontId(DEFAULT_FONT)
   }, [])
 
-  const handleMidnight = useCallback(() => {
-    setFireworksActive(true)
-  }, [])
-
-  const handleToggleFireworks = useCallback(() => {
-    setFireworksActive((prev) => !prev)
-  }, [])
-
-  const handleAutoStopFireworks = useCallback(() => {
-    setFireworksActive(false)
-  }, [])
-
   return (
     <>
       <FireworksCanvas
         active={fireworksActive}
         reducedMotion={reducedMotion}
-        onAutoStop={handleAutoStopFireworks}
+        onAutoStop={onAutoStopFireworks}
       />
 
       <main className="relative z-10 mx-auto max-w-5xl space-y-10 px-4 pt-8 pb-12 sm:space-y-14 sm:px-6 sm:pt-12 sm:pb-16">
         <Countdown
-          onMidnight={handleMidnight}
+          onMidnight={onMidnight}
           fireworksActive={fireworksActive}
           reducedMotion={reducedMotion}
-          onToggleFireworks={handleToggleFireworks}
+          onToggleFireworks={onToggleFireworks}
+          fireworksSoundBlocked={fireworksSoundBlocked}
+          onUnlockFireworksSound={onUnlockFireworksSound}
         />
 
         <GreetingCard

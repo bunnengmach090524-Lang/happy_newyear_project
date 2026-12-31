@@ -1,9 +1,34 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import Navbar from '../components/layout/Navbar'
 import Home from '../pages/Home'
+import { useCelebrationAudio } from '../hooks/useCelebrationAudio'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 
 export default function App() {
-  const [musicStatusKey, setMusicStatusKey] = useState('')
+  const reducedMotion = usePrefersReducedMotion()
+  const [fireworksActive, setFireworksActive] = useState(false)
+
+  const handleMidnight = useCallback(() => {
+    setFireworksActive(true)
+  }, [])
+
+  const handleToggleFireworks = useCallback(() => {
+    setFireworksActive((prev) => !prev)
+  }, [])
+
+  const handleAutoStopFireworks = useCallback(() => {
+    setFireworksActive(false)
+  }, [])
+
+  const {
+    isMusicPlaying,
+    isMusicLoading,
+    toggleMusic,
+    musicStatusKey,
+    clearMusicStatus,
+    fireworksSoundBlocked,
+    unlockFireworksSound,
+  } = useCelebrationAudio({ fireworksActive, reducedMotion })
 
   return (
     <div className="relative min-h-dvh">
@@ -14,9 +39,20 @@ export default function App() {
       />
       <Navbar
         musicStatusKey={musicStatusKey}
-        onMusicStatusChange={setMusicStatusKey}
+        onMusicStatusChange={clearMusicStatus}
+        isMusicPlaying={isMusicPlaying}
+        isMusicLoading={isMusicLoading}
+        onToggleMusic={toggleMusic}
       />
-      <Home />
+      <Home
+        fireworksActive={fireworksActive}
+        reducedMotion={reducedMotion}
+        onMidnight={handleMidnight}
+        onToggleFireworks={handleToggleFireworks}
+        onAutoStopFireworks={handleAutoStopFireworks}
+        fireworksSoundBlocked={fireworksSoundBlocked}
+        onUnlockFireworksSound={unlockFireworksSound}
+      />
     </div>
   )
 }

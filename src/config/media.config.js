@@ -25,15 +25,13 @@
 
 export const MEDIA_CONFIG = {
   /* ------------------------------------------------------------------ */
-  /* Background music (played by the music button in the top bar).       */
-  /* Replaces the old public/audio/new-year.mp3 lookup.                  */
-  /* Examples:                                                           */
-  /*   music: 'happy-new-year-2027/audio/new-year',  (Cloudinary ID)     */
-  /*   music: 'https://res.cloudinary.com/<cloud>/video/upload/....mp3', */
-  /*   music: 'audio/my-song.mp3',                    (file in /public)   */
-  /*   music: '',                                     (music unavailable) */
+  /* Countdown/background music (played by the music button in the top bar). */
+  /* Use a full Cloudinary URL or a Cloudinary public ID.                   */
+  /* Leave '' to show the built-in fallback (no errors).                    */
   /* ------------------------------------------------------------------ */
-  music: 'happy-new-year-2027/audio/new-year',
+  countdownMusic: 'https://res.cloudinary.com/qmc4dx8b/video/upload/v1798693067/music-countdown.mp3',
+  // Legacy key (kept for compatibility). `countdownMusic` takes priority.
+  music: 'https://res.cloudinary.com/qmc4dx8b/video/upload/v1798693067/music-countdown.mp3',
 
   /* ------------------------------------------------------------------ */
   /* Short celebration clip for the lazy-loaded "Highlights" section.   */
@@ -41,8 +39,14 @@ export const MEDIA_CONFIG = {
   /* A small placeholder clip ships in /public/media; replace it with    */
   /* your Cloudinary URL/public ID (or set to '' for the fallback tile). */
   /* ------------------------------------------------------------------ */
-  video: 'media/new-year-highlights.mp4',
-  videoPoster: '', // Optional poster image URL / public ID / /public path.
+  video: 'https://res.cloudinary.com/qmc4dx8b/video/upload/v1798693022/video-fireworks.mp4',
+  videoPoster: 'https://res.cloudinary.com/qmc4dx8b/video/upload/v1798693022/video-fireworks.mp4', // Optional poster image URL / public ID / /public path.
+
+  /* ------------------------------------------------------------------ */
+  /* Fireworks sound effect (looped while fireworks are visible).        */
+  /* Leave '' to keep fireworks silent (no errors).                     */
+  /* ------------------------------------------------------------------ */
+  fireworksSound: 'https://res.cloudinary.com/qmc4dx8b/video/upload/v1798693064/sound-fireworks.wav',
 
   /* ------------------------------------------------------------------ */
   /* Tea's gift QR code, shown to recipients when a share link carries   */
@@ -56,17 +60,16 @@ export const MEDIA_CONFIG = {
   placeImages: {
     // Phnom Penh
     'phnom-penh': 'happy-new-year-2027/places/phnom-penh',
-    'phnom-penh-pochentong': 'happy-new-year-2027/places/phnom-penh-pochentong',
-    'phnom-penh-chamkar-sne-cruise':
-      'happy-new-year-2027/places/phnom-penh-chamkar-sne-cruise',
+    'phnom-penh-pochentong': '',
+    'phnom-penh-chamkar-sne-cruise': '',
 
     // Provinces with countdown events
-    'siem-reap': 'happy-new-year-2027/places/siem-reap',
+    'siem-reap': '',
     battambang: 'happy-new-year-2027/places/battambang',
     pailin: 'happy-new-year-2027/places/pailin',
     'preah-sihanouk': 'happy-new-year-2027/places/preah-sihanouk',
-    kampot: 'happy-new-year-2027/places/kampot',
-    'kampong-speu': 'happy-new-year-2027/places/kampong-speu',
+    kampot: '',
+    'kampong-speu': '',
 
     // Remaining capital/province cards (placeholder artwork until uploaded)
     'banteay-meanchey': 'happy-new-year-2027/places/banteay-meanchey',

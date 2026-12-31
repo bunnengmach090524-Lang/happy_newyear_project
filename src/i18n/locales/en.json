@@ -30,7 +30,8 @@
     "stop": "Stop fireworks",
     "running": "Fireworks lighting up the sky...",
     "reducedMotion": "Reduced motion is enabled — showing a calm starlight celebration instead.",
-    "midnightBadge": "Welcome 2027"
+    "midnightBadge": "Welcome 2027",
+    "tapForSound": "Tap for sound"
   },
   "cardTitle": "Create a Greeting Card",
   "cardSubtitle": "Enter a name, pick a template, choose or write a wish, customize colors & fonts, and download a crisp PNG.",

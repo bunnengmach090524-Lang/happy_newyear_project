@@ -30,7 +30,8 @@
     "stop": "停止烟花",
     "running": "绚丽烟花正在绽放……",
     "reducedMotion": "已开启减少动态效果，已改用静态星光庆祝效果。",
-    "midnightBadge": "欢迎 2027"
+    "midnightBadge": "欢迎 2027",
+    "tapForSound": "点击开启声音"
   },
   "cardTitle": "制作新年贺卡",
   "cardSubtitle": "输入姓名，选择模板、祝福语、颜色与字体，并导出高清 PNG 贺卡。",

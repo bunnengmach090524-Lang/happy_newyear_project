@@ -87,8 +87,22 @@ function StaticCelebrationGlow() {
   )
 }
 
-export default function FireworksCanvas({ active, reducedMotion, onAutoStop }) {
+export default function FireworksCanvas({ active, reducedMotion, onAutoStop, onComplete }) {
   const canvasRef = useRef(null)
+  const onCompleteRef = useRef(onComplete || onAutoStop)
+
+  useEffect(() => {
+    onCompleteRef.current = onComplete || onAutoStop
+  }, [onComplete, onAutoStop])
+
+  useEffect(() => {
+    if (!active || !reducedMotion) return undefined
+    // Static celebration has no particle simulation; end after a fixed visual window.
+    const timer = window.setTimeout(() => {
+      onCompleteRef.current?.()
+    }, 8000)
+    return () => window.clearTimeout(timer)
+  }, [active, reducedMotion])
 
   useEffect(() => {
     if (!active || reducedMotion) return undefined
@@ -140,7 +154,8 @@ export default function FireworksCanvas({ active, reducedMotion, onAutoStop }) {
     }, 260)
 
     const startTime = performance.now()
-    const maxDurationMs = 16000
+    const launchWindowMs = 14000
+    let launchesDone = false
 
     const frame = (now) => {
       if (stopped) return
@@ -159,10 +174,13 @@ export default function FireworksCanvas({ active, reducedMotion, onAutoStop }) {
 
       const elapsed = now - startTime
       const launchInterval = elapsed < 4000 ? 620 : 880
-      if (elapsed < maxDurationMs - 2200 && now - lastLaunch > launchInterval) {
+      if (elapsed < launchWindowMs && now - lastLaunch > launchInterval) {
         launchRocket()
         if (Math.random() > 0.55) launchRocket()
         lastLaunch = now
+      }
+      if (elapsed >= launchWindowMs) {
+        launchesDone = true
       }
 
       for (let i = rockets.length - 1; i >= 0; i -= 1) {
@@ -228,9 +246,10 @@ export default function FireworksCanvas({ active, reducedMotion, onAutoStop }) {
       }
       ctx.globalAlpha = 1
 
-      if (elapsed >= maxDurationMs && rockets.length === 0 && particles.length === 0) {
+      // End only when the animation has truly finished (no rockets/particles left).
+      if (launchesDone && rockets.length === 0 && particles.length === 0) {
         ctx.clearRect(0, 0, width, height)
-        onAutoStop?.()
+        onCompleteRef.current?.()
         return
       }
 
@@ -246,7 +265,7 @@ export default function FireworksCanvas({ active, reducedMotion, onAutoStop }) {
       if (rafId) cancelAnimationFrame(rafId)
       ctx.clearRect(0, 0, width, height)
     }
-  }, [active, reducedMotion, onAutoStop])
+  }, [active, reducedMotion])
 
   if (!active) return null
   if (reducedMotion) return <StaticCelebrationGlow />

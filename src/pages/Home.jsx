@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useState } from 'react'
+﻿import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Countdown from '../features/countdown/Countdown'
 import FireworksCanvas from '../features/fireworks/FireworksCanvas'
@@ -9,6 +9,7 @@ import HighlightsSection from '../features/media/HighlightsSection'
 import GiftPrompt from '../features/gift/GiftPrompt'
 import { KbachDivider } from '../components/ui/Ornament'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
+import { useCelebrationAudio } from '../hooks/useCelebrationAudio'
 import {
   DEFAULT_FONT,
   getInitialCardParams,
@@ -18,10 +19,12 @@ import {
   syncUrlParams,
 } from '../utils/urlParams'
 
-export default function Home() {
+export default function Home({ musicControlRef }) {
   const { t, i18n } = useTranslation()
   const lang = i18n.resolvedLanguage || i18n.language || 'km'
   const reducedMotion = usePrefersReducedMotion()
+  const celebration = useCelebrationAudio()
+  const musicWasPlayingRef = useRef(false)
 
   const [initial] = useState(() => getInitialCardParams())
   const [nameInput, setNameInput] = useState(initial.name)
@@ -77,17 +80,56 @@ export default function Home() {
     setFontId(DEFAULT_FONT)
   }, [])
 
+  const pauseMusicForFireworks = useCallback(() => {
+    const music = musicControlRef?.current
+    if (music && typeof music.pause === 'function') {
+      const wasPlaying = music.pause()
+      if (wasPlaying) musicWasPlayingRef.current = true
+    }
+  }, [musicControlRef])
+
+  const resumeMusicAfterFireworks = useCallback(() => {
+    if (!musicWasPlayingRef.current) return
+    musicWasPlayingRef.current = false
+    const music = musicControlRef?.current
+    if (music && typeof music.resume === 'function') {
+      void music.resume()
+    }
+  }, [musicControlRef])
+
   const handleMidnight = useCallback(() => {
+    pauseMusicForFireworks()
+    // Called from an effect (not a click), so play() may be blocked by autoplay policy.
+    // We still attempt it; the preview button path is the user-gesture-safe path.
+    void celebration.play()
     setFireworksActive(true)
-  }, [])
+  }, [celebration, pauseMusicForFireworks])
 
   const handleToggleFireworks = useCallback(() => {
-    setFireworksActive((prev) => !prev)
-  }, [])
+    if (fireworksActive) {
+      // Manual stop: stop sound and animation immediately.
+      celebration.stopNow()
+      setFireworksActive(false)
+      resumeMusicAfterFireworks()
+      return
+    }
+
+    // Pause background music first (if it was playing) and remember its state.
+    pauseMusicForFireworks()
+
+    // IMPORTANT: call play() directly inside this click handler (user gesture).
+    void celebration.play()
+
+    setFireworksActive(true)
+  }, [fireworksActive, celebration, pauseMusicForFireworks, resumeMusicAfterFireworks])
 
   const handleAutoStopFireworks = useCallback(() => {
+    // Natural end: fade sound out, then pause/reset/restore volume, then resume music.
+    void celebration.fadeOutAndStop().then((completed) => {
+      if (completed) resumeMusicAfterFireworks()
+    })
     setFireworksActive(false)
-  }, [])
+  }, [celebration, resumeMusicAfterFireworks])
 
   return (
     <>

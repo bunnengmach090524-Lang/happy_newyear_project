@@ -45,6 +45,13 @@ export const MEDIA_CONFIG = {
   videoPoster: 'https://res.cloudinary.com/qmc4dx8b/video/upload/v1798693022/video-fireworks.mp4', // Optional poster image URL / public ID / /public path.
 
   /* ------------------------------------------------------------------ */
+  /* Fireworks celebration sound (played during Preview Fireworks).      */
+  /* Use a Cloudinary video/audio URL (/video/upload/...) or a direct    */
+  /* audio file. Empty string disables fireworks sound gracefully.        */
+  /* ------------------------------------------------------------------ */
+  fireworksSound: 'https://res.cloudinary.com/qmc4dx8b/video/upload/v1798693064/sound-fireworks.wav',
+
+  /* ------------------------------------------------------------------ */
   /* Gift QR code, shown to all visitors in the gift popup.              */
   /* Replace the file with the real QR image.                            */
   /* ------------------------------------------------------------------ */

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MEDIA_CONFIG } from '../../config/media.config'
 import {
@@ -30,7 +30,7 @@ function getAudioCandidates() {
   return directUrl ? [directUrl] : []
 }
 
-export default function MusicToggle({ onStatusChange }) {
+export default function MusicToggle({ onStatusChange, controlRef }) {
   const { t } = useTranslation()
   const audioRef = useRef(null)
   const resolvedSrcRef = useRef('')
@@ -104,6 +104,51 @@ export default function MusicToggle({ onStatusChange }) {
     }
     return ''
   }
+
+  // Expose imperative controls so fireworks can pause/resume background music.
+  useEffect(() => {
+    if (!controlRef) return
+    controlRef.current = {
+      pause() {
+        const audio = audioRef.current
+        const wasPlaying = !!audio && !audio.paused
+        if (wasPlaying) {
+          audio.pause()
+          setIsPlaying(false)
+          notify('music.paused')
+        }
+        return wasPlaying
+      },
+      async resume() {
+        const audio = ensureAudio()
+        if (!audio) return false
+
+        if (!resolvedSrcRef.current) {
+          const foundUrl = await resolvePlayableSource()
+          if (!foundUrl) return false
+          audio.src = foundUrl
+          resolvedSrcRef.current = foundUrl
+        }
+
+        try {
+          await audio.play()
+          setIsPlaying(true)
+          notify('music.playing')
+          return true
+        } catch (error) {
+          console.error('[music] resume() failed', error)
+          return false
+        }
+      },
+      isPlaying() {
+        const audio = audioRef.current
+        return !!audio && !audio.paused
+      },
+    }
+    return () => {
+      if (controlRef) controlRef.current = null
+    }
+  })
 
   const handleToggle = async () => {
     const audio = ensureAudio()

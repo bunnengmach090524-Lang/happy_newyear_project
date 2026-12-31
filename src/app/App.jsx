@@ -1,9 +1,10 @@
-import { useState } from 'react'
+﻿import { useRef, useState } from 'react'
 import Navbar from '../components/layout/Navbar'
 import Home from '../pages/Home'
 
 export default function App() {
   const [musicStatusKey, setMusicStatusKey] = useState('')
+  const musicControlRef = useRef(null)
 
   return (
     <div className="relative min-h-dvh">
@@ -15,8 +16,9 @@ export default function App() {
       <Navbar
         musicStatusKey={musicStatusKey}
         onMusicStatusChange={setMusicStatusKey}
+        musicControlRef={musicControlRef}
       />
-      <Home />
+      <Home musicControlRef={musicControlRef} />
     </div>
   )
 }

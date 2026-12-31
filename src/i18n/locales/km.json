@@ -9,7 +9,8 @@
     "places": "ទីកន្លែង",
     "share": "ចែករំលែក",
     "languageLabel": "ជ្រើសរើសភាសា",
-    "switchLanguageNext": "ប្តូរភាសាទៅ {{next}}"
+    "switchLanguageNext": "ប្តូរភាសាទៅ {{next}}",
+    "menu": "ម៉ឺនុយ"
   },
   "title": "រាប់ថយក្រោយទៅឆ្នាំ ២០២៧",
   "arrived": "រីករាយឆ្នាំថ្មី ២០២៧!",
@@ -52,7 +53,9 @@
     "downloading": "កំពុងបង្កើតរូបភាព...",
     "downloaded": "បានទាញយករូបភាព PNG រួចរាល់!",
     "downloadFailed": "មិនអាចទាញយករូបភាពបានទេ សូមសាកល្បងម្តងទៀត។",
-    "templateLabel": "ជ្រើសរើសគំរូកាត"
+    "templateLabel": "ជ្រើសរើសគំរូកាត",
+    "pressAndHold": "ចុចឱ្យជាប់លើរូបភាព ដើម្បីរក្សាទុក",
+    "savePreviewOpened": "រូបភាពបានបើក។ ចុចឱ្យជាប់លើរូបភាព ដើម្បីរក្សាទុក។"
   },
   "editor": {
     "tabsLabel": "ផ្នែកកែសម្រួលកាត",
@@ -257,6 +260,7 @@
     "accountNameLabel": "ឈ្មោះគណនី",
     "accountName": "MACH BUNNENG",
     "optional": "ស្រេចចិត្ត",
-    "qrUnavailable": "មិនទាន់បានបន្ថែមកូដ QR កាដូនៅឡើយទេ។"
+    "qrUnavailable": "មិនទាន់បានបន្ថែមកូដ QR កាដូនៅឡើយទេ។",
+    "pressAndHold": "ចុចឱ្យជាប់លើរូបភាព QR ដើម្បីរក្សាទុក"
   }
 }

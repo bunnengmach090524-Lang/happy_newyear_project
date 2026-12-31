@@ -1,4 +1,4 @@
-import { useTranslation } from 'react-i18next'
+﻿import { useTranslation } from 'react-i18next'
 import { CloudinaryImage } from '../../components/ui/CloudinaryMedia'
 import { getPlaceImageRef } from '../../config/media.config'
 
@@ -107,23 +107,23 @@ export default function PlaceCard({ place, lang }) {
           </p>
         )}
 
-        <dl className="space-y-1.5 text-xs sm:text-sm">
+        <dl className="space-y-1.5 text-sm">
           <div className="flex items-start gap-2">
-            <dt className="shrink-0 font-semibold text-paper/65">{t('places.venueLabel')}:</dt>
-            <dd className={place.venue ? 'text-paper' : 'italic text-paper/60'}>{venueText}</dd>
+            <dt className="shrink-0 font-semibold text-paper/80">{t('places.venueLabel')}:</dt>
+            <dd className={place.venue ? 'text-paper' : 'italic text-paper/75'}>{venueText}</dd>
           </div>
           <div className="flex items-start gap-2">
-            <dt className="shrink-0 font-semibold text-paper/65">{t('places.dateLabel')}:</dt>
-            <dd className={place.date ? 'text-paper' : 'italic text-paper/60'}>{dateText}</dd>
+            <dt className="shrink-0 font-semibold text-paper/80">{t('places.dateLabel')}:</dt>
+            <dd className={place.date ? 'text-paper' : 'italic text-paper/75'}>{dateText}</dd>
           </div>
           <div className="flex items-start gap-2">
-            <dt className="shrink-0 font-semibold text-paper/65">{t('places.timeLabel')}:</dt>
-            <dd className={place.time ? 'text-paper' : 'italic text-paper/60'}>{timeText}</dd>
+            <dt className="shrink-0 font-semibold text-paper/80">{t('places.timeLabel')}:</dt>
+            <dd className={place.time ? 'text-paper' : 'italic text-paper/75'}>{timeText}</dd>
           </div>
         </dl>
 
         <p
-          className={`flex-1 text-xs leading-relaxed sm:text-sm ${
+          className={`flex-1 text-sm leading-relaxed ${
             isConfirmed ? 'text-paper/86' : isUnconfirmed ? 'text-lotus-soft' : 'text-paper/65'
           }`}
         >
@@ -137,7 +137,7 @@ export default function PlaceCard({ place, lang }) {
               <SocialIcon className="h-3.5 w-3.5 shrink-0" />
               {t('places.socialBadge')}
             </span>
-            <p className="mt-1 text-[11px] leading-relaxed text-paper/85 sm:text-xs">
+            <p className="mt-1 text-sm leading-relaxed text-paper/90">
               {socialNoteText}
             </p>
           </div>
@@ -188,3 +188,4 @@ export default function PlaceCard({ place, lang }) {
     </article>
   )
 }
+

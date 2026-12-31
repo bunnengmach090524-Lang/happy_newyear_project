@@ -1,10 +1,11 @@
+﻿import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { LotusEmblem } from '../ui/Ornament'
 import MusicToggle from '../../features/music/MusicToggle'
 import { saveStoredLang } from '../../utils/urlParams'
 
 const LANGUAGES = [
-  ['km', 'ខ្មែរ'],
+  ['km', 'ភាសាខ្មែរ'],
   ['en', 'English'],
   ['zh', '中文'],
   ['fr', 'Français'],
@@ -84,6 +85,7 @@ function FlagIcon({ code }) {
 
 export default function Navbar({ musicStatusKey, onMusicStatusChange, musicControlRef }) {
   const { i18n, t } = useTranslation()
+  const [menuOpen, setMenuOpen] = useState(false)
   const activeLang = i18n.resolvedLanguage || i18n.language
   const currentIndex = Math.max(
     0,
@@ -99,6 +101,14 @@ export default function Navbar({ musicStatusKey, onMusicStatusChange, musicContr
 
   const switchLabel = t('nav.switchLanguageNext', { next: nextLabel })
   const isMusicError = musicStatusKey === 'music.missing' || musicStatusKey === 'music.error'
+  const menuLabel = t('nav.menu')
+
+  const navItems = [
+    { href: '#countdown', label: t('nav.countdown') },
+    { href: '#card', label: t('nav.card') },
+    { href: '#share', label: t('nav.share') },
+    { href: '#places', label: t('nav.places') },
+  ]
 
   return (
     <header className="sticky top-0 z-30 border-b border-gold/25 bg-night/90 backdrop-blur-md">
@@ -106,10 +116,10 @@ export default function Navbar({ musicStatusKey, onMusicStatusChange, musicContr
         {/* Brand */}
         <a
           href="#countdown"
-          className="flex shrink-0 items-center gap-2 rounded-full pr-1 text-paper transition hover:text-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          className="flex min-w-0 shrink items-center gap-2 rounded-full pr-1 text-paper transition hover:text-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
         >
-          <LotusEmblem className="h-7 w-7 shrink-0 sm:h-8 sm:w-8" />
-          <span className="font-title hidden text-sm text-gold-soft min-[420px]:inline sm:text-base">
+          <LotusEmblem className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
+          <span className="font-title truncate text-[13px] leading-tight text-gold-soft sm:text-base">
             {t('nav.brand')}
           </span>
         </a>
@@ -119,34 +129,38 @@ export default function Navbar({ musicStatusKey, onMusicStatusChange, musicContr
           aria-label={t('nav.brand')}
           className="hidden items-center gap-1 md:flex"
         >
-          <a
-            href="#countdown"
-            className="rounded-full px-3.5 py-1.5 text-sm font-medium text-paper/85 transition hover:bg-paper/10 hover:text-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-          >
-            {t('nav.countdown')}
-          </a>
-          <a
-            href="#card"
-            className="rounded-full px-3.5 py-1.5 text-sm font-medium text-paper/85 transition hover:bg-paper/10 hover:text-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-          >
-            {t('nav.card')}
-          </a>
-          <a
-            href="#share"
-            className="rounded-full px-3.5 py-1.5 text-sm font-medium text-paper/85 transition hover:bg-paper/10 hover:text-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-          >
-            {t('nav.share')}
-          </a>
-          <a
-            href="#places"
-            className="rounded-full px-3.5 py-1.5 text-sm font-medium text-paper/85 transition hover:bg-paper/10 hover:text-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-          >
-            {t('nav.places')}
-          </a>
+          {navItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="rounded-full px-3.5 py-1.5 text-sm font-medium text-paper/85 transition hover:bg-paper/10 hover:text-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
 
-        {/* Controls: Music + single fixed-width cycling Language button */}
-        <div className="flex shrink-0 items-center gap-2">
+        {/* Controls: Menu (mobile) + Music + Language */}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-label={menuLabel}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-menu"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-gold/45 bg-night-soft/80 text-gold-soft transition hover:border-gold hover:bg-night-soft md:hidden"
+          >
+            {menuOpen ? (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5" aria-hidden="true">
+                <path d="M6 6l12 12M18 6 6 18" strokeLinecap="round" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
+              </svg>
+            )}
+          </button>
+
           <MusicToggle onStatusChange={onMusicStatusChange} controlRef={musicControlRef} />
 
           <button
@@ -155,20 +169,42 @@ export default function Navbar({ musicStatusKey, onMusicStatusChange, musicContr
             aria-label={switchLabel}
             title={switchLabel}
             lang={currentCode}
-            className="inline-flex min-h-[44px] w-[136px] shrink-0 items-center justify-center gap-2 rounded-full border border-gold bg-night-soft/85 px-3 py-2 text-base font-semibold leading-none whitespace-nowrap text-paper transition hover:bg-gold/15 hover:text-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-full border border-gold bg-night-soft/85 px-2.5 py-2 text-sm font-semibold leading-none whitespace-nowrap text-paper transition hover:bg-gold/15 hover:text-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:w-[136px] sm:gap-2 sm:px-3 sm:text-base"
           >
             <FlagIcon code={currentCode} />
-            <span>{currentLabel}</span>
+            <span className="max-w-[72px] truncate sm:max-w-none">{currentLabel}</span>
           </button>
         </div>
       </div>
+
+      {/* Mobile menu panel */}
+      {menuOpen && (
+        <nav
+          id="mobile-nav-menu"
+          aria-label={menuLabel}
+          className="border-t border-gold/20 bg-night-deep/95 px-3 py-2 md:hidden"
+        >
+          <div className="mx-auto flex max-w-5xl flex-col gap-1">
+            {navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+                className="rounded-xl px-3 py-3 text-sm font-semibold text-paper/90 transition hover:bg-paper/10 hover:text-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
 
       {/* Dismissible status bar for audio errors/status */}
       {musicStatusKey && (
         <div
           role="status"
           aria-live="polite"
-          className={`border-t px-4 py-1.5 text-center text-xs sm:text-sm ${
+          className={`border-t px-4 py-2 text-center text-sm ${
             isMusicError
               ? 'border-lotus/40 bg-lotus/18 text-paper'
               : 'border-gold/20 bg-night-deep/75 text-gold-soft'
@@ -179,7 +215,7 @@ export default function Navbar({ musicStatusKey, onMusicStatusChange, musicContr
             <button
               type="button"
               onClick={() => onMusicStatusChange?.('')}
-              className="ml-3 rounded-full border border-paper/30 px-2 py-0.5 text-[11px] font-semibold text-paper hover:bg-paper/10"
+              className="ml-3 inline-flex min-h-[32px] items-center rounded-full border border-paper/30 px-3 py-1 text-sm font-semibold text-paper hover:bg-paper/10"
             >
               ×
             </button>

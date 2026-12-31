@@ -25,15 +25,15 @@ export default function Countdown({
   return (
     <section id="countdown" className="scroll-mt-24 space-y-6 text-center">
       <div className="space-y-3">
-        <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-gold/40 bg-night-soft/75 px-4 py-1.5 text-xs font-medium text-gold-soft shadow-sm backdrop-blur-sm sm:text-sm">
+        <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-gold/40 bg-night-soft/75 px-4 py-1.5 text-sm font-medium text-gold-soft shadow-sm backdrop-blur-sm">
           <span className="h-2 w-2 rounded-full bg-lotus animate-gentle-pulse" aria-hidden="true" />
           <span>{t('countdown.timezone')}</span>
           <span className="text-gold/40" aria-hidden="true">•</span>
-          <span className="text-paper/85">{t('countdown.targetDate')}</span>
+          <span className="text-paper/90">{t('countdown.targetDate')}</span>
         </div>
 
-        <h1 className="font-title bg-gradient-to-b from-paper via-gold-soft to-gold bg-clip-text text-3xl tracking-wide text-transparent sm:text-5xl">
-          {isArrived ? t('arrived') : t('title')}
+        <h1 className="font-title text-balance bg-gradient-to-b from-paper via-gold-soft to-gold bg-clip-text text-[2rem] leading-[1.35] tracking-wide text-transparent sm:text-5xl sm:leading-tight">
+          {(isArrived ? t('arrived') : t('title')).replace(/\s+(២០២៧!?|2027!?)/u, '\u00A0$1')}
         </h1>
 
         <p className="mx-auto max-w-xl text-sm text-paper/80 sm:text-base">
@@ -51,7 +51,7 @@ export default function Countdown({
           <p className="mb-2 inline-block rounded-full bg-gold/20 px-4 py-1 text-xs font-semibold text-gold-soft sm:text-sm">
             {t('countdown.arrivedBadge')}
           </p>
-          <p className="font-title text-3xl text-gold sm:text-5xl">{t('arrived')}</p>
+          <p className="font-title text-balance text-3xl text-gold sm:text-5xl">{t('arrived').replace(/\s+(២០២៧!?|2027!?)/u, '\u00A0$1')}</p>
         </div>
       ) : (
         <div className="space-y-5">
@@ -81,7 +81,7 @@ export default function Countdown({
                   >
                     {formatted}
                   </div>
-                  <div className="mt-1.5 text-[11px] font-medium text-paper/85 sm:text-sm">
+                  <div className="mt-1.5 text-sm font-medium text-paper/90">
                     {t(key)}
                   </div>
                 </div>
@@ -90,7 +90,7 @@ export default function Countdown({
           </div>
 
           <div className="mx-auto max-w-md space-y-1.5">
-            <div className="flex items-center justify-between text-xs text-paper/70">
+            <div className="flex items-center justify-between text-sm text-paper/85">
               <span>{t('countdown.progressLabel')}</span>
               <span className="tabular-nums font-semibold text-gold-soft">
                 {progress.toFixed(1)}%
@@ -141,7 +141,7 @@ export default function Countdown({
           <span>{fireworksActive ? t('fireworks.stop') : t('fireworks.preview')}</span>
         </button>
 
-        <p role="status" aria-live="polite" className="min-h-5 text-xs text-paper/75 sm:text-sm">
+        <p role="status" aria-live="polite" className="min-h-5 text-sm text-paper/85">
           {fireworksActive
             ? reducedMotion
               ? t('fireworks.reducedMotion')

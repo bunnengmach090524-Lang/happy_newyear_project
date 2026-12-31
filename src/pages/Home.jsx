@@ -186,8 +186,8 @@ export default function Home({ musicControlRef }) {
 
       <footer className="relative z-10 border-t border-gold/20 bg-night-deep/65 px-4 py-8 text-center">
         <KbachDivider className="mb-4" />
-        <p className="mx-auto max-w-xl text-sm text-paper/82">{t('footer.wish')}</p>
-        <p className="mt-2 text-xs text-gold-soft/75">{t('footer.credit')}</p>
+        <p className="mx-auto max-w-xl text-sm text-paper/85">{t('footer.wish')}</p>
+        <p className="mt-2 text-sm text-gold-soft/85">{t('footer.credit')}</p>
       </footer>
     </>
   )

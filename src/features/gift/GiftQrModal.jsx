@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { MEDIA_CONFIG } from '../../config/media.config'
 import { classifyMediaRef, resolveMediaUrl } from '../../services/cloudinary'
 import { LotusEmblem } from '../../components/ui/Ornament'
+import { blobToDataUrl, makeImageFile, saveImageFile } from '../../utils/saveImage'
 
 /**
  * The actual dialog markup (no portal) so it stays easy to render/test.
@@ -14,6 +15,7 @@ export function GiftQrDialog({ onClose }) {
   const closeButtonRef = useRef(null)
   const [imageFailed, setImageFailed] = useState(false)
   const [saving, setSaving] = useState(false)
+  const preparedQrRef = useRef({ src: '', file: null, dataUrl: '', filename: '' })
 
   const qrRef = (MEDIA_CONFIG.giftQr || '').trim()
   const qrKind = classifyMediaRef(qrRef)
@@ -22,6 +24,37 @@ export function GiftQrDialog({ onClose }) {
 
   useEffect(() => {
     setImageFailed(false)
+  }, [qrSrc])
+
+  // Pre-fetch the QR as a real File so mobile share() can run directly in the tap gesture.
+  useEffect(() => {
+    let cancelled = false
+    preparedQrRef.current = { src: qrSrc || '', file: null, dataUrl: '', filename: '' }
+    if (!qrSrc) return undefined
+
+    ;(async () => {
+      try {
+        const response = await fetch(qrSrc, { cache: 'force-cache' })
+        if (!response.ok) throw new Error('Failed to fetch QR image')
+        const blob = await response.blob()
+        const mimeType = blob.type || 'image/png'
+        const ext = mimeType === 'image/jpeg' ? 'jpg' : (mimeType.split('/')[1] || 'png')
+        const filename = `gift-qr.${ext}`
+        const file = makeImageFile({ blob, filename, mimeType })
+        const dataUrl = await blobToDataUrl(blob)
+        if (cancelled) return
+        preparedQrRef.current = { src: qrSrc, file, dataUrl, filename }
+      } catch (err) {
+        if (!cancelled) {
+          console.warn('[gift-qr] prefetch failed', err)
+          preparedQrRef.current = { src: qrSrc, file: null, dataUrl: '', filename: '' }
+        }
+      }
+    })()
+
+    return () => {
+      cancelled = true
+    }
   }, [qrSrc])
 
   useEffect(() => {
@@ -49,19 +82,28 @@ export function GiftQrDialog({ onClose }) {
     if (!qrSrc || saving) return
     setSaving(true)
     try {
-      const response = await fetch(qrSrc)
-      if (!response.ok) throw new Error('Failed to fetch QR image')
-      const blob = await response.blob()
-      const blobUrl = URL.createObjectURL(blob)
-      const link = document.createElement('a')
-      const ext = (blob.type && blob.type.split('/')[1]) || 'jpg'
-      link.href = blobUrl
-      link.download = `gift-qr.${ext === 'jpeg' ? 'jpg' : ext}`
-      document.body.appendChild(link)
-      link.click()
-      document.body.removeChild(link)
-      URL.revokeObjectURL(blobUrl)
-    } catch {
+      let prepared = preparedQrRef.current
+      if (!prepared.file || prepared.src !== qrSrc) {
+        const response = await fetch(qrSrc)
+        if (!response.ok) throw new Error('Failed to fetch QR image')
+        const blob = await response.blob()
+        const mimeType = blob.type || 'image/png'
+        const ext = mimeType === 'image/jpeg' ? 'jpg' : (mimeType.split('/')[1] || 'png')
+        const filename = `gift-qr.${ext}`
+        const file = makeImageFile({ blob, filename, mimeType })
+        const dataUrl = await blobToDataUrl(blob)
+        prepared = { src: qrSrc, file, dataUrl, filename }
+        preparedQrRef.current = prepared
+      }
+
+      await saveImageFile({
+        file: prepared.file,
+        dataUrl: prepared.dataUrl,
+        filename: prepared.filename,
+        previewMessage: t('gift.pressAndHold'),
+      })
+    } catch (err) {
+      console.warn('[gift-qr] save failed', err)
       // Fallback: open the image in a new tab so the user can save manually.
       window.open(qrSrc, '_blank', 'noopener,noreferrer')
     } finally {
@@ -95,7 +137,7 @@ export function GiftQrDialog({ onClose }) {
           <span aria-hidden="true">&times;</span>
         </button>
 
-        <p className="mb-1 pr-10 pl-10 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-soft/80">
+        <p className="mb-1 pr-10 pl-10 text-sm font-semibold uppercase tracking-[0.14em] text-gold-soft/90">
           {t('gift.optional')}
         </p>
 
@@ -121,7 +163,7 @@ export function GiftQrDialog({ onClose }) {
               className="flex aspect-square w-[min(280px,70vw)] max-h-[50dvh] flex-col items-center justify-center gap-2 rounded-lg bg-gradient-to-br from-[#2d1858] via-[#1b1446] to-[#3f1642] px-4 text-center"
             >
               <LotusEmblem className="h-10 w-10 opacity-90" />
-              <p className="text-xs font-semibold text-gold-soft">{t('gift.qrUnavailable')}</p>
+              <p className="text-sm font-semibold text-gold-soft">{t('gift.qrUnavailable')}</p>
             </div>
           )}
         </div>
@@ -167,3 +209,4 @@ export default function GiftQrModal({ open, onClose }) {
   if (!open || typeof document === 'undefined') return null
   return createPortal(<GiftQrDialog onClose={onClose} />, document.body)
 }
+

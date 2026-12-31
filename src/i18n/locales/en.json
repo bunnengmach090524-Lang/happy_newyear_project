@@ -9,7 +9,8 @@
     "places": "Places",
     "share": "Share",
     "languageLabel": "Select language",
-    "switchLanguageNext": "Switch language to {{next}}"
+    "switchLanguageNext": "Switch language to {{next}}",
+    "menu": "Menu"
   },
   "title": "Counting down to 2027",
   "arrived": "Happy New Year 2027!",
@@ -52,7 +53,9 @@
     "downloading": "Rendering image...",
     "downloaded": "PNG greeting card downloaded!",
     "downloadFailed": "Couldn't download the image. Please try again.",
-    "templateLabel": "Choose a template"
+    "templateLabel": "Choose a template",
+    "pressAndHold": "Press and hold the image to save",
+    "savePreviewOpened": "Image opened. Press and hold to save."
   },
   "editor": {
     "tabsLabel": "Card editor sections",
@@ -257,6 +260,7 @@
     "accountNameLabel": "Account name",
     "accountName": "MACH BUNNENG",
     "optional": "Optional",
-    "qrUnavailable": "The gift QR code has not been added yet."
+    "qrUnavailable": "The gift QR code has not been added yet.",
+    "pressAndHold": "Press and hold the QR image to save"
   }
 }

@@ -9,7 +9,8 @@
     "places": "Lieux",
     "share": "Partager",
     "languageLabel": "Choisir la langue",
-    "switchLanguageNext": "Passer la langue en {{next}}"
+    "switchLanguageNext": "Passer la langue en {{next}}",
+    "menu": "Menu"
   },
   "title": "Compte à rebours vers 2027",
   "arrived": "Bonne année 2027 !",
@@ -52,7 +53,9 @@
     "downloading": "Création de l'image...",
     "downloaded": "Carte PNG téléchargée !",
     "downloadFailed": "Téléchargement impossible. Veuillez réessayer.",
-    "templateLabel": "Choisir un modèle"
+    "templateLabel": "Choisir un modèle",
+    "pressAndHold": "Appuyez longuement sur l'image pour l'enregistrer",
+    "savePreviewOpened": "Image ouverte. Appuyez longuement pour l'enregistrer."
   },
   "editor": {
     "tabsLabel": "Sections de l'éditeur de carte",
@@ -257,6 +260,7 @@
     "accountNameLabel": "Nom du compte",
     "accountName": "MACH BUNNENG",
     "optional": "Facultatif",
-    "qrUnavailable": "Le QR code cadeau n'a pas encore été ajouté."
+    "qrUnavailable": "Le QR code cadeau n'a pas encore été ajouté.",
+    "pressAndHold": "Appuyez longuement sur l'image du QR pour l'enregistrer"
   }
 }

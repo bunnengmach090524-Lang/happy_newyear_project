@@ -9,7 +9,8 @@
     "places": "地点",
     "share": "分享",
     "languageLabel": "选择语言",
-    "switchLanguageNext": "切换语言为{{next}}"
+    "switchLanguageNext": "切换语言为{{next}}",
+    "menu": "菜单"
   },
   "title": "2027年新年倒计时",
   "arrived": "2027年新年快乐！",
@@ -52,7 +53,9 @@
     "downloading": "正在生成图片……",
     "downloaded": "PNG 贺卡已下载！",
     "downloadFailed": "图片下载失败，请重试。",
-    "templateLabel": "选择贺卡模板"
+    "templateLabel": "选择贺卡模板",
+    "pressAndHold": "长按图片即可保存",
+    "savePreviewOpened": "图片已打开。长按图片即可保存。"
   },
   "editor": {
     "tabsLabel": "贺卡编辑选项",
@@ -257,6 +260,7 @@
     "accountNameLabel": "账户名称",
     "accountName": "MACH BUNNENG",
     "optional": "可选",
-    "qrUnavailable": "礼物二维码尚未添加。"
+    "qrUnavailable": "礼物二维码尚未添加。",
+    "pressAndHold": "长按二维码图片即可保存"
   }
 }

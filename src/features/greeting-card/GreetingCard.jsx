@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+﻿import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   MAX_MESSAGE_LENGTH,
@@ -23,10 +23,11 @@ import {
   getMessageKeys,
 } from './messageLibrary'
 import {
+  buildCardImage,
   ensureCardFontsLoaded,
-  exportCardAsPng,
   renderGreetingCard,
 } from './renderCardToCanvas'
+import { saveImageFile, isMobileDevice } from '../../utils/saveImage'
 import { LotusEmblem } from '../../components/ui/Ornament'
 
 const PREVIEW_WIDTH = 720
@@ -132,6 +133,8 @@ export default function GreetingCard({
   const [copyStatus, setCopyStatus] = useState('')
   const [downloadStatus, setDownloadStatus] = useState('')
   const [isDownloading, setIsDownloading] = useState(false)
+  const preparedImageRef = useRef({ key: '', file: null, dataUrl: '', filename: '' })
+  const [preparedImageReady, setPreparedImageReady] = useState(false)
 
   const cleanName = normalizeName(nameInput)
   const activeTemplate = useMemo(() => getTemplateById(templateId), [templateId])
@@ -159,22 +162,36 @@ export default function GreetingCard({
     [t, lang, effectiveWish],
   )
 
+  const cardPayload = useMemo(() => ({
+    templateId,
+    lang,
+    name: cleanName,
+    copy: cardCopy,
+    bgColor: isValidHexColor(bgColor) ? bgColor : null,
+    textColor: isValidHexColor(textColor) ? textColor : null,
+    fontId,
+  }), [templateId, lang, cleanName, cardCopy, bgColor, textColor, fontId])
+
+  const cardPayloadKey = useMemo(() => JSON.stringify({
+    templateId,
+    lang,
+    name: cleanName,
+    headline: cardCopy.headline,
+    year: cardCopy.year,
+    recipientLabel: cardCopy.recipientLabel,
+    wish: cardCopy.wish,
+    footer: cardCopy.footer,
+    bgColor: isValidHexColor(bgColor) ? bgColor : null,
+    textColor: isValidHexColor(textColor) ? textColor : null,
+    fontId,
+  }), [templateId, lang, cleanName, cardCopy, bgColor, textColor, fontId])
+
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return undefined
     let cancelled = false
 
-    const payload = {
-      templateId,
-      lang,
-      name: cleanName,
-      copy: cardCopy,
-      bgColor: isValidHexColor(bgColor) ? bgColor : null,
-      textColor: isValidHexColor(textColor) ? textColor : null,
-      fontId,
-    }
-
-    renderGreetingCard(canvas, payload)
+    renderGreetingCard(canvas, cardPayload)
 
     const sampleText = [
       cardCopy.headline,
@@ -187,14 +204,40 @@ export default function GreetingCard({
 
     ensureCardFontsLoaded(lang, sampleText, fontId).then(() => {
       if (!cancelled && canvasRef.current) {
-        renderGreetingCard(canvasRef.current, payload)
+        renderGreetingCard(canvasRef.current, cardPayload)
       }
     })
 
     return () => {
       cancelled = true
     }
-  }, [templateId, lang, cleanName, cardCopy, bgColor, textColor, fontId])
+  }, [cardPayload, cardCopy, cleanName, fontId, lang])
+
+  // Pre-build the PNG file so mobile share() can run directly in the click gesture.
+  useEffect(() => {
+    let cancelled = false
+    setPreparedImageReady(false)
+
+    const timer = setTimeout(async () => {
+      try {
+        const built = await buildCardImage(cardPayload)
+        if (cancelled) return
+        preparedImageRef.current = { key: cardPayloadKey, ...built }
+        setPreparedImageReady(true)
+      } catch (err) {
+        if (!cancelled) {
+          console.warn('[greeting] failed to prebuild image', err)
+          preparedImageRef.current = { key: '', file: null, dataUrl: '', filename: '' }
+          setPreparedImageReady(false)
+        }
+      }
+    }, 150)
+
+    return () => {
+      cancelled = true
+      clearTimeout(timer)
+    }
+  }, [cardPayload, cardPayloadKey])
 
   const handleCopyGreeting = async () => {
     try {
@@ -223,17 +266,31 @@ export default function GreetingCard({
     setIsDownloading(true)
     setDownloadStatus('')
     try {
-      await exportCardAsPng({
-        templateId,
-        lang,
-        name: cleanName,
-        copy: cardCopy,
-        bgColor: isValidHexColor(bgColor) ? bgColor : null,
-        textColor: isValidHexColor(textColor) ? textColor : null,
-        fontId,
+      let prepared = preparedImageRef.current
+      if (!prepared.file || prepared.key !== cardPayloadKey) {
+        // Fallback: build on demand (share gesture may be unavailable on mobile, but preview/download will still work).
+        prepared = await buildCardImage(cardPayload)
+        preparedImageRef.current = { key: cardPayloadKey, ...prepared }
+        setPreparedImageReady(true)
+      }
+
+      const result = await saveImageFile({
+        file: prepared.file,
+        dataUrl: prepared.dataUrl,
+        filename: prepared.filename,
+        previewMessage: t('greeting.pressAndHold'),
       })
-      setDownloadStatus('greeting.downloaded')
-    } catch {
+
+      if (result.method === 'cancelled') {
+        // User cancelled native share sheet: not an error.
+        setDownloadStatus('')
+      } else if (result.method === 'preview') {
+        setDownloadStatus('greeting.savePreviewOpened')
+      } else {
+        setDownloadStatus('greeting.downloaded')
+      }
+    } catch (err) {
+      console.warn('[greeting] save failed', err)
       setDownloadStatus('greeting.downloadFailed')
     } finally {
       setIsDownloading(false)
@@ -277,7 +334,7 @@ export default function GreetingCard({
             />
           </div>
 
-          <p className="mt-2 text-center text-xs text-paper/62">
+          <p className="mt-2 text-center text-sm text-paper/80">
             {CARD_WIDTH} × {CARD_HEIGHT} px · PNG
           </p>
 
@@ -294,7 +351,7 @@ export default function GreetingCard({
               </svg>
               <span>{isDownloading ? t('greeting.downloading') : t('greeting.downloadPng')}</span>
             </button>
-            <p role="status" aria-live="polite" className="min-h-5 text-center text-xs font-medium text-gold-soft sm:text-sm">
+            <p role="status" aria-live="polite" className="min-h-5 text-center text-sm font-medium text-gold-soft">
               {downloadStatus ? t(downloadStatus) : ''}
             </p>
           </div>
@@ -308,7 +365,7 @@ export default function GreetingCard({
               <label htmlFor="recipient-name" className="text-sm font-semibold text-gold-soft">
                 {t('nameLabel')}
               </label>
-              <span className="text-xs tabular-nums text-paper/60">
+              <span className="text-sm tabular-nums text-paper/80">
                 {nameInput.length}/{MAX_NAME_LENGTH}
               </span>
             </div>
@@ -445,12 +502,12 @@ export default function GreetingCard({
                           setCopyStatus('')
                           setDownloadStatus('')
                         }}
-                        className="text-xs font-semibold text-lotus-soft underline underline-offset-2 hover:text-lotus"
+                        className="text-sm font-semibold text-lotus-soft underline underline-offset-2 hover:text-lotus"
                       >
                         {t('editor.resetMessage')}
                       </button>
                     )}
-                    <span className="text-xs tabular-nums text-paper/60">
+                    <span className="text-sm tabular-nums text-paper/80">
                       {editorMessageValue.length}/{MAX_MESSAGE_LENGTH}
                     </span>
                   </div>
@@ -475,7 +532,7 @@ export default function GreetingCard({
                   <h3 className="text-sm font-semibold text-gold-soft">
                     {t('editor.libraryTitle')}
                   </h3>
-                  <p className="text-xs text-paper/68">{t('editor.libraryHint')}</p>
+                  <p className="text-sm text-paper/85">{t('editor.libraryHint')}</p>
                 </div>
 
                 {/* Category pills */}
@@ -540,7 +597,7 @@ export default function GreetingCard({
           {activeTab === 'style' && (
             <div className="space-y-5 text-left">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs text-paper/70">
+                <p className="text-sm text-paper/85">
                   {bgColor ? t('editor.customColorNote', { color: bgColor.toUpperCase() }) : t('editor.defaultColorNote')}
                 </p>
                 {hasCustomStyle && (
@@ -550,7 +607,7 @@ export default function GreetingCard({
                       onResetStyle()
                       setDownloadStatus('')
                     }}
-                    className="rounded-full border border-lotus/55 bg-lotus/18 px-3 py-1 text-xs font-semibold text-lotus-soft transition hover:bg-lotus/30"
+                    className="rounded-full border border-lotus/55 bg-lotus/18 px-3 py-1.5 text-sm font-semibold text-lotus-soft transition hover:bg-lotus/30"
                   >
                     {t('editor.resetStyle')}
                   </button>
@@ -567,7 +624,7 @@ export default function GreetingCard({
                     <button
                       type="button"
                       onClick={() => onBgColorChange('')}
-                      className="text-xs font-semibold text-lotus-soft underline underline-offset-2 hover:text-lotus"
+                      className="text-sm font-semibold text-lotus-soft underline underline-offset-2 hover:text-lotus"
                     >
                       {t('editor.resetColor')}
                     </button>
@@ -615,7 +672,7 @@ export default function GreetingCard({
                     <button
                       type="button"
                       onClick={() => onTextColorChange('')}
-                      className="text-xs font-semibold text-lotus-soft underline underline-offset-2 hover:text-lotus"
+                      className="text-sm font-semibold text-lotus-soft underline underline-offset-2 hover:text-lotus"
                     >
                       {t('editor.resetColor')}
                     </button>
@@ -734,3 +791,4 @@ export default function GreetingCard({
     </section>
   )
 }
+

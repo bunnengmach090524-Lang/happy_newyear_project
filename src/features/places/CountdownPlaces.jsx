@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+﻿import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CAMBODIA_PLACES } from './data/places'
 import PlaceCard from './PlaceCard'
@@ -301,7 +301,7 @@ export default function CountdownPlaces() {
           </div>
 
           {totalFiltered > 0 && (
-            <p className="text-xs text-paper/75 sm:text-sm" aria-live="polite">
+            <p className="text-sm text-paper/85" aria-live="polite">
               {t('places.showingRange', {
                 start: rangeStart,
                 end: rangeEnd,
@@ -391,7 +391,7 @@ export default function CountdownPlaces() {
                 </button>
               </div>
 
-              <p className="text-xs text-paper/75 sm:text-sm" aria-live="polite">
+              <p className="text-sm text-paper/85" aria-live="polite">
                 {t('places.showingRange', {
                   start: rangeStart,
                   end: rangeEnd,
@@ -405,3 +405,4 @@ export default function CountdownPlaces() {
     </section>
   )
 }
+

@@ -671,7 +671,7 @@ export function renderGreetingCard(
   ctx.restore()
 }
 
-export async function exportCardAsPng({
+export async function buildCardImage({
   templateId,
   lang,
   name,
@@ -688,7 +688,7 @@ export async function exportCardAsPng({
   offscreen.height = CARD_HEIGHT
   renderGreetingCard(offscreen, { templateId, lang, name, copy, bgColor, textColor, fontId })
 
-  const safeSlug = templateId.replace(/[^a-z0-9-]/gi, '')
+  const safeSlug = String(templateId || 'card').replace(/[^a-z0-9-]/gi, '')
   const filename = `happy-new-year-2027-${safeSlug}-${lang}.png`
 
   const blob = await new Promise((resolve) => {
@@ -699,27 +699,32 @@ export async function exportCardAsPng({
     }
   })
 
-  if (blob) {
-    const objectUrl = URL.createObjectURL(blob)
-    try {
-      const link = document.createElement('a')
-      link.href = objectUrl
-      link.download = filename
-      document.body.appendChild(link)
-      link.click()
-      document.body.removeChild(link)
-    } finally {
-      setTimeout(() => URL.revokeObjectURL(objectUrl), 1500)
-    }
-    return filename
-  }
+  const pngBlob = blob || await (async () => {
+    const dataUrl = offscreen.toDataURL('image/png')
+    const res = await fetch(dataUrl)
+    return await res.blob()
+  })()
 
+  // Ensure correct MIME/type; some browsers may return generic blob.
+  const file = new File([pngBlob], filename, { type: 'image/png', lastModified: Date.now() })
   const dataUrl = offscreen.toDataURL('image/png')
-  const link = document.createElement('a')
-  link.href = dataUrl
-  link.download = filename
-  document.body.appendChild(link)
-  link.click()
-  document.body.removeChild(link)
-  return filename
+  return { file, dataUrl, filename, blob: pngBlob }
+}
+
+export async function exportCardAsPng(options) {
+  const { file, dataUrl, filename } = await buildCardImage(options)
+
+  // Desktop-style direct download fallback (used by legacy callers).
+  const url = URL.createObjectURL(file)
+  try {
+    const link = document.createElement('a')
+    link.href = url
+    link.download = filename
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+  } finally {
+    setTimeout(() => URL.revokeObjectURL(url), 1500)
+  }
+  return filename || dataUrl
 }
